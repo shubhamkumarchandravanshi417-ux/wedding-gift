@@ -50,15 +50,109 @@
       background: var(--bg);
       color: var(--obsidian);
       min-height: 100vh;
-      padding-bottom: 86px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ================= TOP HEADER (OBSIDIAN FINTECH STYLE) ================= */
+    body.in-book {
+      padding-bottom: 86px;
+    }
+
+    /* ================= LAUNCHER / HOME SCREEN ================= */
+    #launcherView {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .launcher-hero {
+      background: var(--obsidian);
+      color: #ffffff;
+      padding: 36px 20px 44px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    .launcher-hero-inner {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .launcher-hero h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .launcher-hero p {
+      font-size: 0.9rem;
+      color: var(--zinc-400);
+      line-height: 1.55;
+    }
+
+    .launcher-body {
+      max-width: 500px;
+      width: 100%;
+      margin: -22px auto 30px;
+      padding: 0 14px;
+    }
+
+    .recent-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .recent-item:hover {
+      border-color: var(--obsidian);
+      background: #ffffff;
+    }
+
+    .recent-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .recent-id {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.74rem;
+      color: var(--zinc-500);
+      margin-top: 2px;
+    }
+
+    /* ================= TOP HEADER (BOOK VIEW) ================= */
+    #appView {
+      display: none;
+    }
+
     .topbar {
       background: var(--obsidian);
       color: #ffffff;
-      padding: 16px 16px 20px;
+      padding: 14px 16px 18px;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       position: sticky;
@@ -74,36 +168,71 @@
 
     .brand-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brand-name {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.01em;
+      line-height: 1.25;
     }
 
     .brand-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--zinc-400);
       margin-top: 2px;
     }
 
-    .offline-pill {
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+
+    .top-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .top-pill-btn.share-accent {
+      background: #059669;
+      border-color: #10b981;
+    }
+
+    .sync-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--zinc-400);
+      margin-bottom: 10px;
+    }
+
+    .sync-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #e4e4e7;
-      white-space: nowrap;
     }
 
     .dot-live {
@@ -111,6 +240,10 @@
       height: 7px;
       border-radius: 50%;
       background: #10b981;
+    }
+
+    .dot-live.connecting {
+      background: #f59e0b;
     }
 
     .kpi-grid {
@@ -123,7 +256,7 @@
       background: var(--zinc-900);
       border: 1px solid var(--zinc-800);
       border-radius: 14px;
-      padding: 10px 10px;
+      padding: 10px;
       text-align: center;
     }
 
@@ -315,6 +448,11 @@
 
     .btn-save:hover {
       background: var(--zinc-800);
+    }
+
+    .btn-save:disabled {
+      opacity: 0.6;
+      cursor: wait;
     }
 
     .btn-save:active {
@@ -715,7 +853,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: #ffffff;
       border-radius: 18px;
       padding: 20px;
@@ -737,11 +875,24 @@
       margin-bottom: 14px;
     }
 
+    .share-link-box {
+      background: #f4f4f5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--obsidian);
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
       margin-top: 14px;
+      flex-wrap: wrap;
     }
 
     .m-btn {
@@ -759,6 +910,12 @@
     .m-btn.dark {
       background: var(--obsidian);
       border-color: var(--obsidian);
+      color: #ffffff;
+    }
+
+    .m-btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
       color: #ffffff;
     }
 
@@ -783,8 +940,11 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.24s ease;
-      z-index: 90;
+      z-index: 120;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -807,289 +967,347 @@
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div>
-          <div class="brand-name">न्योता बुक</div>
-          <div class="brand-sub">तिलक एवं शुभ विवाह शगुन रजिस्टर</div>
-        </div>
-        <div class="offline-pill">
-          <span class="dot-live"></span> ऑफ़लाइन सुरक्षित
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">कुल अतिथि</div>
-          <div class="kpi-val" id="statCount">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">कुल नकद राशि</div>
-          <div class="kpi-val money" id="statCash">₹0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">कपड़े / उपहार</div>
-          <div class="kpi-val" id="statGifts">0</div>
-        </div>
+  <!-- ================= LAUNCHER SCREEN (CREATE / OPEN BOOK) ================= -->
+  <div id="launcherView">
+    <div class="launcher-hero">
+      <div class="launcher-hero-inner">
+        <div class="hero-badge"><span class="dot-live"></span> क्लाउड लाइव सिंक</div>
+        <h1>न्योता बुक</h1>
+        <p>हर शादी या कार्यक्रम के लिए अलग डिजिटल शगुन रजिस्टर बनाएँ। लिंक शेयर करें और परिवार के कई लोग एक साथ लाइव एंट्री कर सकें।</p>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-
-    <!-- ================= TAB 1: ENTRY ================= -->
-    <section class="panel active" id="tab-entry">
+    <div class="launcher-body">
       <div class="card">
-        <div class="card-title">नई न्योता एंट्री</div>
-
-        <form id="entryForm">
+        <div class="card-title">नई न्योता बुक बनाएँ</div>
+        <form id="createBookForm">
           <div class="field">
-            <label for="guestName">अतिथि का नाम *</label>
-            <input type="text" id="guestName" class="input" placeholder="जैसे: श्री राजेश कुमार" required autocomplete="off" />
+            <label for="newBookTitle">कार्यक्रम / परिवार का नाम *</label>
+            <input type="text" id="newBookTitle" class="input" placeholder="जैसे: रवि तिलक एवं शुभ विवाह" required autocomplete="off" />
           </div>
-
           <div class="field">
-            <label for="guestVillage">गाँव / शहर *</label>
-            <div class="quick-row">
-              <button type="button" class="pill-btn" data-village="पिपरी खुर्द">पिपरी खुर्द</button>
-            </div>
-            <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="या कोई अन्य गाँव / शहर लिखें" required autocomplete="off" />
-            <datalist id="villageSuggestions"></datalist>
+            <label for="newBookSub">स्थान या उपशीर्षक (वैकल्पिक)</label>
+            <input type="text" id="newBookSub" class="input" placeholder="जैसे: पिपरी खुर्द • मार्च 2027" autocomplete="off" />
           </div>
-
-          <div class="field">
-            <label for="guestRelation">रिश्ता / नोट (वैकल्पिक)</label>
-            <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र / पड़ोसी" autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label>नकद राशि चुनें (₹)</label>
-            <div class="amount-grid">
-              <button type="button" class="amt-btn" data-amt="51">₹51</button>
-              <button type="button" class="amt-btn" data-amt="101">₹101</button>
-              <button type="button" class="amt-btn" data-amt="151">₹151</button>
-              <button type="button" class="amt-btn" data-amt="201">₹201</button>
-              <button type="button" class="amt-btn" data-amt="251">₹251</button>
-              <button type="button" class="amt-btn" data-amt="501">₹501</button>
-              <button type="button" class="amt-btn" data-amt="1100">₹1100</button>
-              <button type="button" class="amt-btn" data-amt="2100">₹2100</button>
-            </div>
-            <input type="number" id="customAmount" class="input" placeholder="कम या ज़्यादा राशि यहाँ लिखें (जैसे: 21, 5100)" min="0" inputmode="numeric" />
-          </div>
-
-          <div class="field">
-            <label>कपड़े / उपहार (वैकल्पिक)</label>
-            <div class="chip-wrap">
-              <button type="button" class="chip" data-gift="पैंट-शर्ट">पैंट-शर्ट</button>
-              <button type="button" class="chip" data-gift="साड़ी">साड़ी</button>
-              <button type="button" class="chip" data-gift="शॉल">शॉल</button>
-              <button type="button" class="chip" data-gift="घड़ी">घड़ी</button>
-              <button type="button" class="chip" data-gift="बर्तन सेट">बर्तन सेट</button>
-              <button type="button" class="chip" data-gift="अंगूठी/चाँदी">अंगूठी/चाँदी</button>
-            </div>
-            <input type="text" id="customGift" class="input" placeholder="अन्य उपहार लिखें (यदि हो)" autocomplete="off" />
-          </div>
-
-          <button type="submit" class="btn-save">एंट्री सेव करें</button>
+          <button type="submit" class="btn-save" id="createBookBtn">नई बुक बनाएँ और लिंक पाएँ</button>
         </form>
       </div>
-    </section>
 
-    <!-- ================= TAB 2: REGISTER ================= -->
-    <section class="panel" id="tab-register">
-      <div class="search-box">
-        <input type="search" id="searchInput" class="input" placeholder="नाम, गाँव, रिश्ता या उपहार खोजें..." />
+      <div class="card" id="recentBooksCard" style="display:none;">
+        <div class="card-title">आपकी हाल की बुक्स</div>
+        <div id="recentBooksList"></div>
       </div>
-      <div class="entry-list" id="entryList"></div>
-    </section>
 
-    <!-- ================= TAB 3: HISAAB (CHARTS + BACKUP) ================= -->
-    <section class="panel" id="tab-report">
       <div class="card">
-        <div class="card-title">
-          बैकअप और शेयर
-          <span class="sub-note">बिना प्रिंटर के</span>
+        <div class="card-title">पहले से बनी बुक खोलें</div>
+        <form id="joinBookForm" style="display:flex; gap:8px;">
+          <input type="text" id="joinBookInput" class="input" placeholder="बुक ID या लिंक पेस्ट करें" required autocomplete="off" />
+          <button type="submit" class="m-btn dark" style="white-space:nowrap; padding:0 16px;">खोलें</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN BOOK APP VIEW ================= -->
+  <div id="appView">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <div>
+            <div class="brand-name" id="bookTitleDisplay">न्योता बुक</div>
+            <div class="brand-sub" id="bookSubDisplay">तिलक एवं शुभ विवाह शगुन रजिस्टर</div>
+          </div>
+          <div class="top-actions">
+            <button type="button" class="top-pill-btn share-accent" id="openShareModalBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              लिंक शेयर
+            </button>
+            <button type="button" class="top-pill-btn" id="switchBookBtn">बुक बदलें</button>
+          </div>
         </div>
 
-        <div class="backup-grid">
-          <button type="button" class="tile-btn" id="exportCsvBtn">
-            <div class="tile-ico emerald">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="8" y1="13" x2="16" y2="13"/>
-                <line x1="8" y1="17" x2="16" y2="17"/>
-              </svg>
+        <div class="sync-strip">
+          <span class="sync-status">
+            <span class="dot-live connecting" id="syncDot"></span>
+            <span id="syncText">क्लाउड से जुड़ रहा है...</span>
+          </span>
+          <span id="bookIdTag" style="font-family:'DM Sans',sans-serif;"></span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">कुल अतिथि</div>
+            <div class="kpi-val" id="statCount">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">कुल नकद राशि</div>
+            <div class="kpi-val money" id="statCash">₹0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">कपड़े / उपहार</div>
+            <div class="kpi-val" id="statGifts">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- ================= TAB 1: ENTRY ================= -->
+      <section class="panel active" id="tab-entry">
+        <div class="card">
+          <div class="card-title">नई न्योता एंट्री</div>
+
+          <form id="entryForm">
+            <div class="field">
+              <label for="guestName">अतिथि का नाम *</label>
+              <input type="text" id="guestName" class="input" placeholder="जैसे: श्री राजेश कुमार" required autocomplete="off" />
             </div>
-            <div class="tile-h">Excel (CSV)</div>
-            <div class="tile-p">मौजूदा शीट डाउनलोड</div>
+
+            <div class="field">
+              <label for="guestVillage">गाँव / शहर *</label>
+              <div class="quick-row">
+                <button type="button" class="pill-btn" data-village="पिपरी खुर्द">पिपरी खुर्द</button>
+              </div>
+              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="या कोई अन्य गाँव / शहर लिखें" required autocomplete="off" />
+              <datalist id="villageSuggestions"></datalist>
+            </div>
+
+            <div class="field">
+              <label for="guestRelation">रिश्ता / नोट (वैकल्पिक)</label>
+              <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र / पड़ोसी" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label>नकद राशि चुनें (₹)</label>
+              <div class="amount-grid">
+                <button type="button" class="amt-btn" data-amt="51">₹51</button>
+                <button type="button" class="amt-btn" data-amt="101">₹101</button>
+                <button type="button" class="amt-btn" data-amt="151">₹151</button>
+                <button type="button" class="amt-btn" data-amt="201">₹201</button>
+                <button type="button" class="amt-btn" data-amt="251">₹251</button>
+                <button type="button" class="amt-btn" data-amt="501">₹501</button>
+                <button type="button" class="amt-btn" data-amt="1100">₹1100</button>
+                <button type="button" class="amt-btn" data-amt="2100">₹2100</button>
+              </div>
+              <input type="number" id="customAmount" class="input" placeholder="कम या ज़्यादा राशि यहाँ लिखें (जैसे: 21, 5100)" min="0" inputmode="numeric" />
+            </div>
+
+            <div class="field">
+              <label>कपड़े / उपहार (वैकल्पिक)</label>
+              <div class="chip-wrap">
+                <button type="button" class="chip" data-gift="पैंट-शर्ट">पैंट-शर्ट</button>
+                <button type="button" class="chip" data-gift="साड़ी">साड़ी</button>
+                <button type="button" class="chip" data-gift="शॉल">शॉल</button>
+                <button type="button" class="chip" data-gift="घड़ी">घड़ी</button>
+                <button type="button" class="chip" data-gift="बर्तन सेट">बर्तन सेट</button>
+                <button type="button" class="chip" data-gift="अंगूठी/चाँदी">अंगूठी/चाँदी</button>
+              </div>
+              <input type="text" id="customGift" class="input" placeholder="अन्य उपहार लिखें (यदि हो)" autocomplete="off" />
+            </div>
+
+            <button type="submit" class="btn-save" id="saveEntryBtn">एंट्री सेव करें</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: REGISTER ================= -->
+      <section class="panel" id="tab-register">
+        <div class="search-box">
+          <input type="search" id="searchInput" class="input" placeholder="नाम, गाँव, रिश्ता या उपहार खोजें..." />
+        </div>
+        <div class="entry-list" id="entryList"></div>
+      </section>
+
+      <!-- ================= TAB 3: HISAAB (CHARTS + BACKUP) ================= -->
+      <section class="panel" id="tab-report">
+        <div class="card">
+          <div class="card-title">
+            बैकअप और शेयर
+            <span class="sub-note">बिना प्रिंटर के</span>
+          </div>
+
+          <div class="backup-grid">
+            <button type="button" class="tile-btn" id="exportCsvBtn">
+              <div class="tile-ico emerald">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="16" y2="17"/>
+                </svg>
+              </div>
+              <div class="tile-h">Excel (CSV)</div>
+              <div class="tile-p">मौजूदा शीट डाउनलोड</div>
+            </button>
+
+            <button type="button" class="tile-btn" id="directPdfBtn">
+              <div class="tile-ico">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+              </div>
+              <div class="tile-h" id="pdfBtnTitle">डायरेक्ट PDF सेव</div>
+              <div class="tile-p">फ़ोन में सीधे सेव</div>
+            </button>
+          </div>
+
+          <button type="button" class="action-row-btn wa" id="waFileShareBtn">
+            <span class="row-left">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span>
+                WhatsApp पर रिपोर्ट फ़ाइल भेजें
+                <span class="row-sub">असली PDF रिपोर्ट फ़ाइल सीधे शेयर करें</span>
+              </span>
+            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
           </button>
 
-          <button type="button" class="tile-btn" id="directPdfBtn">
-            <div class="tile-ico">
+          <button type="button" class="action-row-btn master" id="masterExcelBtn">
+            <span class="row-left">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+              <span>
+                मास्टर Excel (.xlsx) डाउनलोड करें
+                <span class="row-sub">सक्रिय + सभी आर्काइव डेटा (4 शीट एक साथ)</span>
+              </span>
+            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bar Graph -->
+        <div class="card">
+          <div class="card-title">गाँव / शहर के अनुसार न्योता (ग्राफ़)</div>
+          <div id="barEmpty" class="empty-state" style="padding:18px;">एंट्री जुड़ते ही ग्राफ़ यहाँ दिखाई देगा।</div>
+          <div class="chart-wrap" id="barWrap" style="display:none;">
+            <canvas id="villageBarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Pie / Donut Chart -->
+        <div class="card">
+          <div class="card-title">शगुन राशि का बंटवारा (पाई चार्ट)</div>
+          <div id="pieEmpty" class="empty-state" style="padding:18px;">नकद एंट्री जुड़ते ही चार्ट यहाँ दिखाई देगा।</div>
+          <div class="chart-wrap" id="pieWrap" style="display:none;">
+            <canvas id="amountPieChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Village Summary List -->
+        <div class="card">
+          <div class="card-title">गाँव-वार कुल हिसाब</div>
+          <div id="villageSummary"></div>
+        </div>
+
+        <!-- Start New Register -->
+        <div class="card">
+          <div class="card-title">नया रजिस्टर शुरू करें</div>
+          <p style="font-size:0.82rem; color:var(--zinc-500); margin-bottom:12px; line-height:1.5;">
+            मौजूदा पूरा रजिस्टर सुरक्षित रूप से <strong>आर्काइव</strong> में चला जाएगा और मुख्य पेज नए कार्यक्रम के लिए खाली हो जाएगा।
+          </p>
+          <button type="button" class="dashed-btn" id="startNewRegBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>
+            </svg>
+            मौजूदा आर्काइव कर नया शुरू करें
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: ARCHIVE ================= -->
+      <section class="panel" id="tab-archive">
+        <div class="card" style="padding:12px;">
+          <button type="button" class="action-row-btn master" id="archiveMasterExcelBtn">
+            <span class="row-left">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-            </div>
-            <div class="tile-h" id="pdfBtnTitle">डायरेक्ट PDF सेव</div>
-            <div class="tile-p">फ़ोन में सीधे सेव</div>
+              <span>
+                सभी डेटा का मास्टर Excel (.xlsx)
+                <span class="row-sub">सक्रिय + आर्काइव्ड रजिस्टर्स + हटाई गई एंट्रीज़</span>
+              </span>
+            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
+          <button type="button" class="action-row-btn danger-outline" id="clearAllArchiveBtn">
+            <span class="row-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6"/><path d="M14 11v6"/>
+              </svg>
+              <span>
+                सारा आर्काइव हमेशा के लिए खाली करें
+                <span class="row-sub">सभी हटाई गई एंट्रीज़ व पुराने रजिस्टर स्थायी रूप से मिटाएँ</span>
+              </span>
+            </span>
           </button>
         </div>
 
-        <button type="button" class="action-row-btn wa" id="waFileShareBtn">
-          <span class="row-left">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
-            <span>
-              WhatsApp पर रिपोर्ट फ़ाइल भेजें
-              <span class="row-sub">असली PDF रिपोर्ट फ़ाइल सीधे शेयर करें</span>
-            </span>
-          </span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </button>
-
-        <button type="button" class="action-row-btn master" id="masterExcelBtn">
-          <span class="row-left">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
-            </svg>
-            <span>
-              मास्टर Excel (.xlsx) डाउनलोड करें
-              <span class="row-sub">सक्रिय + सभी आर्काइव डेटा (4 शीट एक साथ)</span>
-            </span>
-          </span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Bar Graph -->
-      <div class="card">
-        <div class="card-title">गाँव / शहर के अनुसार न्योता (ग्राफ़)</div>
-        <div id="barEmpty" class="empty-state" style="padding:18px;">एंट्री जुड़ते ही ग्राफ़ यहाँ दिखाई देगा।</div>
-        <div class="chart-wrap" id="barWrap" style="display:none;">
-          <canvas id="villageBarChart"></canvas>
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn active" data-sub="deleted">हटाई गई एंट्रीज़</button>
+          <button type="button" class="sub-tab-btn" data-sub="registers">आर्काइव्ड रजिस्टर्स</button>
         </div>
-      </div>
 
-      <!-- Pie / Donut Chart -->
-      <div class="card">
-        <div class="card-title">शगुन राशि का बंटवारा (पाई चार्ट)</div>
-        <div id="pieEmpty" class="empty-state" style="padding:18px;">नकद एंट्री जुड़ते ही चार्ट यहाँ दिखाई देगा।</div>
-        <div class="chart-wrap" id="pieWrap" style="display:none;">
-          <canvas id="amountPieChart"></canvas>
-        </div>
-      </div>
+        <div id="archiveDeletedList"></div>
+        <div id="archiveRegistersList" style="display:none;"></div>
+      </section>
 
-      <!-- Village Summary List -->
-      <div class="card">
-        <div class="card-title">गाँव-वार कुल हिसाब</div>
-        <div id="villageSummary"></div>
-      </div>
+    </main>
 
-      <!-- Start New Register -->
-      <div class="card">
-        <div class="card-title">नया रजिस्टर शुरू करें</div>
-        <p style="font-size:0.82rem; color:var(--zinc-500); margin-bottom:12px; line-height:1.5;">
-          मौजूदा पूरा रजिस्टर सुरक्षित रूप से <strong>आर्काइव</strong> में चला जाएगा और मुख्य पेज नए कार्यक्रम के लिए खाली हो जाएगा।
-        </p>
-        <button type="button" class="dashed-btn" id="startNewRegBtn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>
-          </svg>
-          मौजूदा आर्काइव कर नया शुरू करें
-        </button>
-      </div>
-    </section>
+    <!-- ================= BOTTOM 4-TAB BAR ================= -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="entry">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        एंट्री
+      </button>
 
-    <!-- ================= TAB 4: ARCHIVE ================= -->
-    <section class="panel" id="tab-archive">
-      <div class="card" style="padding:12px;">
-        <button type="button" class="action-row-btn master" id="archiveMasterExcelBtn">
-          <span class="row-left">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>
-              सभी डेटा का मास्टर Excel (.xlsx)
-              <span class="row-sub">सक्रिय + आर्काइव्ड रजिस्टर्स + हटाई गई एंट्रीज़</span>
-            </span>
-          </span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </button>
+      <button type="button" class="nav-btn" data-tab="register">
+        <span class="nav-badge" id="navCountBadge">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        रजिस्टर
+      </button>
 
-        <button type="button" class="action-row-btn danger-outline" id="clearAllArchiveBtn">
-          <span class="row-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="3 6 5 6 21 6"/>
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-              <path d="M10 11v6"/><path d="M14 11v6"/>
-            </svg>
-            <span>
-              सारा आर्काइव हमेशा के लिए खाली करें
-              <span class="row-sub">सभी हटाई गई एंट्रीज़ व पुराने रजिस्टर स्थायी रूप से मिटाएँ</span>
-            </span>
-          </span>
-        </button>
-      </div>
+      <button type="button" class="nav-btn" data-tab="report">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        हिसाब
+      </button>
 
-      <div class="sub-tabs">
-        <button type="button" class="sub-tab-btn active" data-sub="deleted">हटाई गई एंट्रीज़</button>
-        <button type="button" class="sub-tab-btn" data-sub="registers">आर्काइव्ड रजिस्टर्स</button>
-      </div>
-
-      <div id="archiveDeletedList"></div>
-      <div id="archiveRegistersList" style="display:none;"></div>
-    </section>
-
-  </main>
-
-  <!-- ================= BOTTOM 4-TAB BAR ================= -->
-  <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="entry">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
-      </svg>
-      एंट्री
-    </button>
-
-    <button type="button" class="nav-btn" data-tab="register">
-      <span class="nav-badge" id="navCountBadge">0</span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-      </svg>
-      रजिस्टर
-    </button>
-
-    <button type="button" class="nav-btn" data-tab="report">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-      </svg>
-      हिसाब
-    </button>
-
-    <button type="button" class="nav-btn" data-tab="archive">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>
-      </svg>
-      आर्काइव
-    </button>
-  </nav>
+      <button type="button" class="nav-btn" data-tab="archive">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>
+        </svg>
+        आर्काइव
+      </button>
+    </nav>
+  </div>
 
   <!-- ================= CONFIRMATION MODAL ================= -->
   <div class="modal-backdrop" id="modalBackdrop">
@@ -1106,35 +1324,82 @@
     </div>
   </div>
 
+  <!-- ================= SHARE LINK MODAL ================= -->
+  <div class="modal-backdrop" id="shareBackdrop">
+    <div class="modal-box">
+      <div class="modal-title">इस बुक का लाइव लिंक शेयर करें</div>
+      <div class="modal-desc">यह लिंक जिसे भी भेजेंगे, वह इस न्योता बुक को खोलकर लाइव एंट्री जोड़ या देख सकेगा।</div>
+      <div class="share-link-box" id="shareUrlBox"></div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn" id="closeShareModal">बंद करें</button>
+        <button type="button" class="m-btn dark" id="copyLinkBtn">लिंक कॉपी करें</button>
+        <button type="button" class="m-btn emerald" id="shareWaLinkBtn">WhatsApp शेयर</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Off-screen PDF Sheet -->
   <div id="pdfExportSheet"></div>
   <div class="toast" id="toast"></div>
 
-  <script>
-    const STORAGE_KEY = "nyota_book_active_v3";
-    const DELETED_KEY = "nyota_book_deleted_v3";
-    const ARCHIVED_REGS_KEY = "nyota_book_archived_v3";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      arrayUnion,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let deletedEntries = JSON.parse(localStorage.getItem(DELETED_KEY) || "[]");
-    let archivedRegisters = JSON.parse(localStorage.getItem(ARCHIVED_REGS_KEY) || "[]");
+    // ================= FIREBASE CONFIG =================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAfyQIpA2zcwQ1FFSWPGHTQTTZ-4ivLNBs",
+      authDomain: "nyota-book.firebaseapp.com",
+      projectId: "nyota-book",
+      storageBucket: "nyota-book.firebasestorage.app",
+      messagingSenderId: "122948843101",
+      appId: "1:122948843101:web:7bca85679c818c03f87fb4",
+      measurementId: "G-PDS4JLF6X3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    let db;
+    try {
+      db = initializeFirestore(app, {
+        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+      });
+    } catch {
+      db = getFirestore(app);
+    }
+
+    // ================= STATE =================
+    const RECENT_BOOKS_KEY = "nyota_recent_books_v1";
+    let currentBookId = null;
+    let bookTitle = "न्योता बुक";
+    let bookSubtitle = "तिलक एवं शुभ विवाह शगुन रजिस्टर";
+    let entries = [];
+    let deletedEntries = [];
+    let archivedRegisters = [];
+    let unsubscribeBook = null;
 
     let selectedQuickAmt = 0;
     let selectedGifts = new Set();
     let barChartInstance = null;
     let pieChartInstance = null;
 
-    function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      localStorage.setItem(DELETED_KEY, JSON.stringify(deletedEntries));
-      localStorage.setItem(ARCHIVED_REGS_KEY, JSON.stringify(archivedRegisters));
-    }
-
+    // ================= HELPERS =================
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function formatINR(num) {
@@ -1149,7 +1414,244 @@
         .replace(/"/g, "&quot;");
     }
 
-    // ================= MODAL SYSTEM =================
+    function generateBookId(title) {
+      const clean = title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 14);
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return (clean ? clean + "-" : "book-") + rand;
+    }
+
+    function getBookShareUrl(id) {
+      const url = new URL(window.location.href);
+      url.search = "?book=" + encodeURIComponent(id);
+      return url.toString();
+    }
+
+    function saveRecentBook(id, title) {
+      let list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
+      list = list.filter((b) => b.id !== id);
+      list.unshift({ id, title, openedAt: Date.now() });
+      list = list.slice(0, 8);
+      localStorage.setItem(RECENT_BOOKS_KEY, JSON.stringify(list));
+    }
+
+    function renderRecentBooks() {
+      const list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
+      const card = document.getElementById("recentBooksCard");
+      const container = document.getElementById("recentBooksList");
+      if (!list.length) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      container.innerHTML = list
+        .map(
+          (b) => `
+        <div class="recent-item" onclick="window.openBookById('${escapeHtml(b.id)}')">
+          <div>
+            <div class="recent-title">${escapeHtml(b.title)}</div>
+            <div class="recent-id">ID: ${escapeHtml(b.id)}</div>
+          </div>
+          <span class="btn-xs dark">खोलें</span>
+        </div>`
+        )
+        .join("");
+    }
+
+    // ================= ROUTING (LAUNCHER VS BOOK) =================
+    window.openBookById = function (id) {
+      const cleanId = id.trim();
+      if (!cleanId) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("book", cleanId);
+      window.history.pushState({}, "", url);
+      bootFromUrl();
+    };
+
+    function goToLauncher() {
+      if (unsubscribeBook) {
+        unsubscribeBook();
+        unsubscribeBook = null;
+      }
+      currentBookId = null;
+      const url = new URL(window.location.href);
+      url.searchParams.delete("book");
+      url.searchParams.delete("id");
+      window.history.pushState({}, "", url);
+      bootFromUrl();
+    }
+
+    document.getElementById("switchBookBtn").addEventListener("click", goToLauncher);
+    window.addEventListener("popstate", bootFromUrl);
+
+    function bootFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const bookParam = (params.get("book") || params.get("id") || "").trim();
+
+      const launcherEl = document.getElementById("launcherView");
+      const appEl = document.getElementById("appView");
+
+      if (!bookParam) {
+        document.body.classList.remove("in-book");
+        launcherEl.style.display = "flex";
+        appEl.style.display = "none";
+        renderRecentBooks();
+      } else {
+        document.body.classList.add("in-book");
+        launcherEl.style.display = "none";
+        appEl.style.display = "block";
+        connectToBook(bookParam);
+      }
+    }
+
+    // ================= CREATE / JOIN BOOK =================
+    document.getElementById("createBookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("newBookTitle").value.trim();
+      const subtitle = document.getElementById("newBookSub").value.trim() || "तिलक एवं शुभ विवाह शगुन रजिस्टर";
+      if (!title) return;
+
+      const btn = document.getElementById("createBookBtn");
+      btn.disabled = true;
+      btn.textContent = "बुक बन रही है...";
+
+      try {
+        const newId = generateBookId(title);
+        const bookRef = doc(db, "nyota_books", newId);
+        await setDoc(bookRef, {
+          title,
+          subtitle,
+          createdAt: new Date().toISOString(),
+          entries: [],
+          deletedEntries: [],
+          archivedRegisters: []
+        });
+        saveRecentBook(newId, title);
+        e.target.reset();
+        window.openBookById(newId);
+        showToast("नई न्योता बुक तैयार हो गई!");
+      } catch (err) {
+        console.error(err);
+        showToast("कनेक्शन में दिक्कत आई, कृपया दोबारा प्रयास करें।");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "नई बुक बनाएँ और लिंक पाएँ";
+      }
+    });
+
+    document.getElementById("joinBookForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      let raw = document.getElementById("joinBookInput").value.trim();
+      if (!raw) return;
+      try {
+        if (raw.includes("?")) {
+          const u = new URL(raw);
+          raw = u.searchParams.get("book") || u.searchParams.get("id") || raw;
+        }
+      } catch {}
+      document.getElementById("joinBookInput").value = "";
+      window.openBookById(raw);
+    });
+
+    // ================= LIVE FIRESTORE CONNECTION =================
+    async function connectToBook(bookId) {
+      if (unsubscribeBook) unsubscribeBook();
+      currentBookId = bookId;
+
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncText");
+      syncDot.classList.add("connecting");
+      syncText.textContent = "क्लाउड से जुड़ रहा है...";
+      document.getElementById("bookIdTag").textContent = "ID: " + bookId;
+
+      const bookRef = doc(db, "nyota_books", bookId);
+
+      // Ensure document exists if opened directly with a custom ?book=name
+      try {
+        const snap = await getDoc(bookRef);
+        if (!snap.exists()) {
+          await setDoc(bookRef, {
+            title: "न्योता बुक",
+            subtitle: "तिलक एवं शुभ विवाह शगुन रजिस्टर",
+            createdAt: new Date().toISOString(),
+            entries: [],
+            deletedEntries: [],
+            archivedRegisters: []
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      unsubscribeBook = onSnapshot(
+        bookRef,
+        (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          bookTitle = data.title || "न्योता बुक";
+          bookSubtitle = data.subtitle || "तिलक एवं शुभ विवाह शगुन रजिस्टर";
+
+          entries = Array.isArray(data.entries)
+            ? [...data.entries].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0))
+            : [];
+          deletedEntries = Array.isArray(data.deletedEntries) ? data.deletedEntries : [];
+          archivedRegisters = Array.isArray(data.archivedRegisters) ? data.archivedRegisters : [];
+
+          document.getElementById("bookTitleDisplay").textContent = bookTitle;
+          document.getElementById("bookSubDisplay").textContent = bookSubtitle;
+          document.title = bookTitle + " | न्योता बुक";
+          saveRecentBook(bookId, bookTitle);
+
+          syncDot.classList.remove("connecting");
+          syncText.textContent = snap.metadata.fromCache ? "ऑफ़लाइन मोड (सिंक बाकी)" : "लाइव सिंक चालू";
+
+          updateStats();
+          updateVillageDatalist();
+          renderEntries();
+          renderVillageSummary();
+          renderCharts();
+          renderArchive();
+        },
+        (err) => {
+          console.error(err);
+          syncDot.classList.add("connecting");
+          syncText.textContent = "कनेक्शन त्रुटि — Rules चेक करें";
+          showToast("डेटाबेस से जुड़ने में समस्या आई।");
+        }
+      );
+    }
+
+    // ================= SHARE LINK MODAL =================
+    const shareBackdrop = document.getElementById("shareBackdrop");
+    document.getElementById("openShareModalBtn").addEventListener("click", () => {
+      if (!currentBookId) return;
+      document.getElementById("shareUrlBox").textContent = getBookShareUrl(currentBookId);
+      shareBackdrop.classList.add("open");
+    });
+
+    document.getElementById("closeShareModal").addEventListener("click", () => shareBackdrop.classList.remove("open"));
+    shareBackdrop.addEventListener("click", (e) => { if (e.target === shareBackdrop) shareBackdrop.classList.remove("open"); });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const url = getBookShareUrl(currentBookId);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("लिंक कॉपी हो गया! अब कहीं भी पेस्ट करें।");
+      } catch {
+        showToast("लिंक ऊपर बॉक्स से कॉपी कर लें।");
+      }
+    });
+
+    document.getElementById("shareWaLinkBtn").addEventListener("click", () => {
+      const url = getBookShareUrl(currentBookId);
+      const msg = `*${bookTitle}* — डिजिटल न्योता बुक\nइस लिंक से आप लाइव न्योता एंट्री जोड़ और देख सकते हैं:\n${url}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    });
+
+    // ================= CONFIRMATION MODAL =================
     let modalCallback = null;
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalTitle = document.getElementById("modalTitle");
@@ -1178,8 +1680,10 @@
     document.getElementById("modalCancel").addEventListener("click", closeModal);
     modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
     modalConfirm.addEventListener("click", () => {
-      if (modalCallback) modalCallback(modalInput.value.trim());
+      const val = modalInput.value.trim();
+      const cb = modalCallback;
       closeModal();
+      if (cb) cb(val);
     });
 
     // ================= NAVIGATION =================
@@ -1266,9 +1770,11 @@
       });
     });
 
-    // ================= ADD ENTRY =================
-    document.getElementById("entryForm").addEventListener("submit", (e) => {
+    // ================= ADD ENTRY (CONFLICT-FREE ARRAYUNION) =================
+    document.getElementById("entryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!currentBookId) return;
+
       const name = document.getElementById("guestName").value.trim();
       const village = guestVillageInput.value.trim();
       const relation = document.getElementById("guestRelation").value.trim();
@@ -1288,26 +1794,36 @@
         return;
       }
 
-      entries.unshift({
-        id: Date.now().toString(),
+      const saveBtn = document.getElementById("saveEntryBtn");
+      saveBtn.disabled = true;
+
+      const newEntry = {
+        id: Date.now().toString() + "_" + Math.floor(Math.random() * 1000),
+        createdAtMs: Date.now(),
         name,
         village,
         relation,
         amount,
         gift: giftText,
         time: new Date().toLocaleString("hi-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-      });
+      };
 
-      saveAll();
-      updateStats();
-      updateVillageDatalist();
+      try {
+        const bookRef = doc(db, "nyota_books", currentBookId);
+        await updateDoc(bookRef, { entries: arrayUnion(newEntry) });
 
-      e.target.reset();
-      selectedQuickAmt = 0;
-      selectedGifts.clear();
-      document.querySelectorAll(".amt-btn, .chip, .pill-btn").forEach((el) => el.classList.remove("selected"));
-      document.getElementById("guestName").focus();
-      showToast("एंट्री सेव हो गई!");
+        e.target.reset();
+        selectedQuickAmt = 0;
+        selectedGifts.clear();
+        document.querySelectorAll(".amt-btn, .chip, .pill-btn").forEach((el) => el.classList.remove("selected"));
+        document.getElementById("guestName").focus();
+        showToast("एंट्री लाइव सेव हो गई!");
+      } catch (err) {
+        console.error(err);
+        showToast("सेव करने में समस्या आई, दोबारा प्रयास करें।");
+      } finally {
+        saveBtn.disabled = false;
+      }
     });
 
     // ================= STATS & DATALIST =================
@@ -1358,14 +1874,36 @@
           </div>
           <div class="entry-right">
             ${item.amount > 0 ? `<span class="cash-pill">${formatINR(item.amount)}</span>` : ""}
-            <button type="button" class="btn-xs danger" onclick="confirmDeleteEntry('${item.id}')">हटाएँ</button>
+            <button type="button" class="btn-xs danger" onclick="window.confirmDeleteEntry('${item.id}')">हटाएँ</button>
           </div>
         </div>`
         )
         .join("");
     }
 
-    // Safe Delete -> Move to Archive
+    // ================= SAFE CLOUD TRANSACTIONS =================
+    async function mutateBook(updater, successMsg) {
+      if (!currentBookId) return;
+      const bookRef = doc(db, "nyota_books", currentBookId);
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(bookRef);
+          if (!snap.exists()) return;
+          const data = snap.data();
+          const next = updater({
+            entries: Array.isArray(data.entries) ? [...data.entries] : [],
+            deletedEntries: Array.isArray(data.deletedEntries) ? [...data.deletedEntries] : [],
+            archivedRegisters: Array.isArray(data.archivedRegisters) ? [...data.archivedRegisters] : []
+          });
+          if (next) tx.update(bookRef, next);
+        });
+        if (successMsg) showToast(successMsg);
+      } catch (err) {
+        console.error(err);
+        showToast("अपडेट करने में समस्या आई, दोबारा प्रयास करें।");
+      }
+    }
+
     window.confirmDeleteEntry = function (id) {
       const item = entries.find((e) => e.id === id);
       if (!item) return;
@@ -1376,12 +1914,14 @@
         confirmText: "हाँ, आर्काइव करें",
         confirmClass: "danger",
         onConfirm: () => {
-          entries = entries.filter((e) => e.id !== id);
-          deletedEntries.unshift({ ...item, deletedAt: new Date().toLocaleString("hi-IN") });
-          saveAll();
-          updateStats();
-          renderEntries();
-          showToast("एंट्री आर्काइव में सुरक्षित कर दी गई।");
+          mutateBook((state) => {
+            const target = state.entries.find((e) => e.id === id);
+            if (!target) return null;
+            return {
+              entries: state.entries.filter((e) => e.id !== id),
+              deletedEntries: [{ ...target, deletedAt: new Date().toLocaleString("hi-IN") }, ...state.deletedEntries]
+            };
+          }, "एंट्री आर्काइव में सुरक्षित कर दी गई।");
         }
       });
     };
@@ -1395,7 +1935,6 @@
 
       if (typeof Chart === "undefined") return;
 
-      // 1. Village Bar Chart
       const vMap = {};
       entries.forEach((e) => {
         vMap[e.village] = (vMap[e.village] || 0) + (Number(e.amount) || 0);
@@ -1433,7 +1972,6 @@
         });
       }
 
-      // 2. Amount Slab Pie / Donut Chart
       const amtMap = {};
       entries.forEach((e) => {
         const a = Number(e.amount) || 0;
@@ -1512,7 +2050,7 @@
         return;
       }
 
-      const defaultName = "रवि तिलक - " + new Date().toLocaleDateString("hi-IN");
+      const defaultName = bookTitle + " - " + new Date().toLocaleDateString("hi-IN");
       openModal({
         title: "नया रजिस्टर शुरू करें",
         desc: `मौजूदा ${entries.length} एंट्रीज़ को नाम देकर आर्काइव में सेव करें, ताकि मुख्य पेज खाली हो सके:`,
@@ -1521,21 +2059,22 @@
         showInput: true,
         defaultInput: defaultName,
         onConfirm: (regName) => {
-          const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-          archivedRegisters.unshift({
-            id: "reg_" + Date.now(),
-            name: regName || defaultName,
-            archivedAt: new Date().toLocaleString("hi-IN"),
-            count: entries.length,
-            totalCash,
-            entries: [...entries]
-          });
-          entries = [];
-          saveAll();
-          updateStats();
-          renderVillageSummary();
-          renderCharts();
-          showToast("पुराना रजिस्टर आर्काइव हो गया!");
+          mutateBook((state) => {
+            if (!state.entries.length) return null;
+            const totalCash = state.entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+            const newReg = {
+              id: "reg_" + Date.now(),
+              name: regName || defaultName,
+              archivedAt: new Date().toLocaleString("hi-IN"),
+              count: state.entries.length,
+              totalCash,
+              entries: [...state.entries]
+            };
+            return {
+              entries: [],
+              archivedRegisters: [newReg, ...state.archivedRegisters]
+            };
+          }, "पुराना रजिस्टर आर्काइव हो गया!");
         }
       });
     });
@@ -1558,8 +2097,8 @@
             <div class="entry-right">
               ${item.amount > 0 ? `<span class="cash-pill">${formatINR(item.amount)}</span>` : ""}
               <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-xs dark" onclick="restoreDeletedEntry('${item.id}')">वापस लाएँ</button>
-                <button type="button" class="btn-xs danger" onclick="permanentDeleteEntry('${item.id}')">स्थायी हटाएँ</button>
+                <button type="button" class="btn-xs dark" onclick="window.restoreDeletedEntry('${item.id}')">वापस लाएँ</button>
+                <button type="button" class="btn-xs danger" onclick="window.permanentDeleteEntry('${item.id}')">स्थायी हटाएँ</button>
               </div>
             </div>
           </div>`
@@ -1583,9 +2122,9 @@
               <span class="cash-pill">${formatINR(reg.totalCash)}</span>
             </div>
             <div class="arch-actions">
-              <button type="button" class="btn-xs dark" onclick="restoreArchivedRegister('${reg.id}')">वापस लाएँ</button>
-              <button type="button" class="btn-xs green" onclick="downloadRegisterCsv('${reg.id}')">CSV डाउनलोड</button>
-              <button type="button" class="btn-xs danger" onclick="permanentDeleteRegister('${reg.id}')">हमेशा के लिए हटाएँ</button>
+              <button type="button" class="btn-xs dark" onclick="window.restoreArchivedRegister('${reg.id}')">वापस लाएँ</button>
+              <button type="button" class="btn-xs green" onclick="window.downloadRegisterCsv('${reg.id}')">CSV डाउनलोड</button>
+              <button type="button" class="btn-xs danger" onclick="window.permanentDeleteRegister('${reg.id}')">हमेशा के लिए हटाएँ</button>
             </div>
           </div>`
           )
@@ -1594,14 +2133,14 @@
     }
 
     window.restoreDeletedEntry = function (id) {
-      const item = deletedEntries.find((e) => e.id === id);
-      if (!item) return;
-      deletedEntries = deletedEntries.filter((e) => e.id !== id);
-      entries.unshift(item);
-      saveAll();
-      updateStats();
-      renderArchive();
-      showToast("एंट्री मुख्य रजिस्टर में वापस आ गई!");
+      mutateBook((state) => {
+        const target = state.deletedEntries.find((e) => e.id === id);
+        if (!target) return null;
+        return {
+          deletedEntries: state.deletedEntries.filter((e) => e.id !== id),
+          entries: [target, ...state.entries]
+        };
+      }, "एंट्री मुख्य रजिस्टर में वापस आ गई!");
     };
 
     window.permanentDeleteEntry = function (id) {
@@ -1613,10 +2152,9 @@
         confirmText: "हाँ, हमेशा के लिए मिटाएँ",
         confirmClass: "danger",
         onConfirm: () => {
-          deletedEntries = deletedEntries.filter((e) => e.id !== id);
-          saveAll();
-          renderArchive();
-          showToast("एंट्री स्थायी रूप से हटा दी गई।");
+          mutateBook((state) => ({
+            deletedEntries: state.deletedEntries.filter((e) => e.id !== id)
+          }), "एंट्री स्थायी रूप से हटा दी गई।");
         }
       });
     };
@@ -1630,12 +2168,14 @@
         confirmText: "हाँ, वापस लाएँ",
         confirmClass: "dark",
         onConfirm: () => {
-          entries = [...reg.entries, ...entries];
-          archivedRegisters = archivedRegisters.filter((r) => r.id !== regId);
-          saveAll();
-          updateStats();
-          renderArchive();
-          showToast("रजिस्टर मुख्य पेज पर वापस आ गया!");
+          mutateBook((state) => {
+            const target = state.archivedRegisters.find((r) => r.id === regId);
+            if (!target) return null;
+            return {
+              entries: [...(target.entries || []), ...state.entries],
+              archivedRegisters: state.archivedRegisters.filter((r) => r.id !== regId)
+            };
+          }, "रजिस्टर मुख्य पेज पर वापस आ गया!");
         }
       });
     };
@@ -1649,10 +2189,9 @@
         confirmText: "हाँ, स्थायी रूप से मिटाएँ",
         confirmClass: "danger",
         onConfirm: () => {
-          archivedRegisters = archivedRegisters.filter((r) => r.id !== regId);
-          saveAll();
-          renderArchive();
-          showToast("रजिस्टर हमेशा के लिए मिटा दिया गया।");
+          mutateBook((state) => ({
+            archivedRegisters: state.archivedRegisters.filter((r) => r.id !== regId)
+          }), "रजिस्टर हमेशा के लिए मिटा दिया गया।");
         }
       });
     };
@@ -1668,11 +2207,10 @@
         confirmText: "हाँ, सारा आर्काइव मिटाएँ",
         confirmClass: "danger",
         onConfirm: () => {
-          deletedEntries = [];
-          archivedRegisters = [];
-          saveAll();
-          renderArchive();
-          showToast("सारा आर्काइव स्थायी रूप से खाली हो गया।");
+          mutateBook(() => ({
+            deletedEntries: [],
+            archivedRegisters: []
+          }), "सारा आर्काइव स्थायी रूप से खाली हो गया।");
         }
       });
     });
@@ -1702,7 +2240,7 @@
     }
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      generateCsv(entries, `Nyota-Book-${new Date().toISOString().slice(0, 10)}.csv`);
+      generateCsv(entries, `Nyota-${currentBookId}-${new Date().toISOString().slice(0, 10)}.csv`);
     });
 
     window.downloadRegisterCsv = function (regId) {
@@ -1728,8 +2266,8 @@
       sheet.innerHTML = `
         <div style="border-bottom:2px solid #09090b; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-end;">
           <div>
-            <div style="font-size:22px; font-weight:800; color:#09090b;">न्योता बुक — शगुन रिपोर्ट</div>
-            <div style="font-size:13px; color:#52525b; margin-top:2px;">तिलक एवं शुभ विवाह समारोह</div>
+            <div style="font-size:22px; font-weight:800; color:#09090b;">${escapeHtml(bookTitle)} — शगुन रिपोर्ट</div>
+            <div style="font-size:13px; color:#52525b; margin-top:2px;">${escapeHtml(bookSubtitle)}</div>
           </div>
           <div style="font-size:12px; color:#52525b; text-align:right;">
             दिनांक: ${new Date().toLocaleDateString("hi-IN")}
@@ -1814,7 +2352,7 @@
       try {
         const blob = await buildPdfBlob();
         if (blob) {
-          const filename = `Nyota-Report-${new Date().toISOString().slice(0, 10)}.pdf`;
+          const filename = `Nyota-Report-${currentBookId}-${new Date().toISOString().slice(0, 10)}.pdf`;
           const a = document.createElement("a");
           a.href = URL.createObjectURL(blob);
           a.download = filename;
@@ -1839,13 +2377,13 @@
       try {
         const blob = await buildPdfBlob();
         if (!blob) return;
-        const filename = `Nyota-Report-${new Date().toISOString().slice(0, 10)}.pdf`;
+        const filename = `Nyota-Report-${currentBookId}-${new Date().toISOString().slice(0, 10)}.pdf`;
         const file = new File([blob], filename, { type: "application/pdf" });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: "न्योता बुक रिपोर्ट",
+            title: bookTitle + " रिपोर्ट",
             text: "न्योता / शगुन रजिस्टर की पूरी PDF रिपोर्ट"
           });
           showToast("रिपोर्ट फ़ाइल शेयर हो गई!");
@@ -1878,37 +2416,15 @@
       const dateTag = new Date().toISOString().slice(0, 10);
 
       if (typeof XLSX === "undefined") {
-        const headers = ["श्रेणी / रजिस्टर", "नाम", "गाँव/शहर", "रिश्ता/नोट", "नकद राशि (₹)", "कपड़े/उपहार", "समय"];
-        const allRows = [];
-        entries.forEach((e) => allRows.push(["सक्रिय रजिस्टर", e.name, e.village, e.relation || "", e.amount || 0, e.gift || "", e.time || ""]));
-        archivedRegisters.forEach((reg) => {
-          (reg.entries || []).forEach((e) =>
-            allRows.push([`आर्काइव: ${reg.name}`, e.name, e.village, e.relation || "", e.amount || 0, e.gift || "", e.time || ""])
-          );
-        });
-        deletedEntries.forEach((e) => allRows.push(["हटाई गई एंट्री", e.name, e.village, e.relation || "", e.amount || 0, e.gift || "", e.deletedAt || e.time || ""]));
-
-        const csv =
-          "\uFEFF" +
-          [
-            headers.join(","),
-            ...allRows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
-          ].join("\n");
-        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `Master-Nyota-Backup-${dateTag}.csv`;
-        a.click();
-        showToast("ऑफ़लाइन मास्टर CSV डाउनलोड हो गई!");
+        showToast("Master Excel डाउनलोड के लिए इंटरनेट चालू होना चाहिए।");
         return;
       }
 
       const wb = XLSX.utils.book_new();
-
       const activeCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
       const summaryRows = [
         {
-          "रजिस्टर का नाम": "सक्रिय रजिस्टर (Active)",
+          "रजिस्टर का नाम": `${bookTitle} (सक्रिय)`,
           "स्थिति": "मुख्य पेज",
           "कुल लोग": entries.length,
           "कुल नकद राशि (₹)": activeCash,
@@ -1983,16 +2499,15 @@
         : [{ "सूचना": "कोई हटाई गई एंट्री नहीं है" }];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(delRows), "Deleted Entries");
 
-      XLSX.writeFile(wb, `Master-Nyota-Backup-${dateTag}.xlsx`);
+      XLSX.writeFile(wb, `Master-Nyota-${currentBookId}-${dateTag}.xlsx`);
       showToast("मास्टर Excel (.xlsx) डाउनलोड हो गया!");
     }
 
     document.getElementById("masterExcelBtn").addEventListener("click", exportMasterExcel);
     document.getElementById("archiveMasterExcelBtn").addEventListener("click", exportMasterExcel);
 
-    // Init
-    updateStats();
-    updateVillageDatalist();
+    // Boot App
+    bootFromUrl();
   </script>
 </body>
 </html>

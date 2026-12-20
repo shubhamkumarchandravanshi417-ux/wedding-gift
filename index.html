@@ -144,6 +144,80 @@
       margin-top: 2px;
     }
 
+    /* ================= PIN LOCK SCREEN ================= */
+    #pinLockView {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--obsidian);
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .pin-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #f4f4f5;
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pin-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--obsidian);
+      margin-bottom: 4px;
+    }
+
+    .pin-sub {
+      font-size: 0.84rem;
+      color: var(--zinc-500);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .pin-input-big {
+      width: 100%;
+      padding: 13px;
+      text-align: center;
+      letter-spacing: 0.45em;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+      margin-bottom: 12px;
+    }
+
+    .pin-input-big:focus {
+      outline: none;
+      border-color: var(--obsidian);
+      background: #ffffff;
+    }
+
+    .pin-error {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
     /* ================= TOP HEADER (BOOK VIEW) ================= */
     #appView {
       display: none;
@@ -198,12 +272,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.16);
       font-family: inherit;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #ffffff;
       cursor: pointer;
@@ -352,32 +426,6 @@
       outline: none;
       border-color: var(--obsidian);
       background: #ffffff;
-    }
-
-    .quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-
-    .pill-btn {
-      padding: 7px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--obsidian);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .pill-btn.selected {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: #ffffff;
     }
 
     .amount-grid {
@@ -971,9 +1019,9 @@
   <div id="launcherView">
     <div class="launcher-hero">
       <div class="launcher-hero-inner">
-        <div class="hero-badge"><span class="dot-live"></span> क्लाउड लाइव सिंक</div>
+        <div class="hero-badge"><span class="dot-live"></span> क्लाउड लाइव सिंक • PIN सुरक्षित</div>
         <h1>न्योता बुक</h1>
-        <p>हर शादी या कार्यक्रम के लिए अलग डिजिटल शगुन रजिस्टर बनाएँ। लिंक शेयर करें और परिवार के कई लोग एक साथ लाइव एंट्री कर सकें।</p>
+        <p>हर शादी या कार्यक्रम के लिए अलग डिजिटल शगुन रजिस्टर बनाएँ। PIN सेट करें और लिंक शेयर कर परिवार के साथ लाइव एंट्री करें।</p>
       </div>
     </div>
 
@@ -983,18 +1031,25 @@
         <form id="createBookForm">
           <div class="field">
             <label for="newBookTitle">कार्यक्रम / परिवार का नाम *</label>
-            <input type="text" id="newBookTitle" class="input" placeholder="जैसे: रवि तिलक एवं शुभ विवाह" required autocomplete="off" />
+            <input type="text" id="newBookTitle" class="input" placeholder="जैसे: शर्मा परिवार शुभ विवाह" required autocomplete="off" />
           </div>
           <div class="field">
             <label for="newBookSub">स्थान या उपशीर्षक (वैकल्पिक)</label>
-            <input type="text" id="newBookSub" class="input" placeholder="जैसे: पिपरी खुर्द • मार्च 2027" autocomplete="off" />
+            <input type="text" id="newBookSub" class="input" placeholder="जैसे: तिलक एवं विवाह • 2027" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="newBookPin">4-अंक का सुरक्षा PIN सेट करें *</label>
+            <input type="password" id="newBookPin" class="input" placeholder="जैसे: 2580 (केवल 4 अंक)" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
           </div>
           <button type="submit" class="btn-save" id="createBookBtn">नई बुक बनाएँ और लिंक पाएँ</button>
         </form>
       </div>
 
       <div class="card" id="recentBooksCard" style="display:none;">
-        <div class="card-title">आपकी हाल की बुक्स</div>
+        <div class="card-title">
+          आपकी हाल की बुक्स
+          <span class="sub-note">सिर्फ़ इसी डिवाइस पर</span>
+        </div>
         <div id="recentBooksList"></div>
       </div>
 
@@ -1005,6 +1060,26 @@
           <button type="submit" class="m-btn dark" style="white-space:nowrap; padding:0 16px;">खोलें</button>
         </form>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= PIN LOCK VIEW ================= -->
+  <div id="pinLockView">
+    <div class="pin-card">
+      <div class="pin-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div class="pin-title" id="pinBookTitle">न्योता बुक लॉक है</div>
+      <div class="pin-sub">इस रजिस्टर को खोलने के लिए 4-अंक का PIN दर्ज करें।</div>
+      <form id="pinUnlockForm">
+        <input type="password" id="pinUnlockInput" class="pin-input-big" placeholder="••••" maxlength="4" inputmode="numeric" required autocomplete="off" />
+        <div class="pin-error" id="pinErrorMsg"></div>
+        <button type="submit" class="btn-save">अनलॉक करें</button>
+      </form>
+      <button type="button" class="m-btn" id="pinBackBtn" style="width:100%; margin-top:10px;">वापस होम पर जाएँ</button>
     </div>
   </div>
 
@@ -1023,9 +1098,10 @@
                 <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
                 <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
               </svg>
-              लिंक शेयर
+              शेयर
             </button>
-            <button type="button" class="top-pill-btn" id="switchBookBtn">बुक बदलें</button>
+            <button type="button" class="top-pill-btn" id="lockBookBtn" title="लॉक करें" style="display:none;">🔒</button>
+            <button type="button" class="top-pill-btn" id="switchBookBtn">बदलें</button>
           </div>
         </div>
 
@@ -1069,10 +1145,7 @@
 
             <div class="field">
               <label for="guestVillage">गाँव / शहर *</label>
-              <div class="quick-row">
-                <button type="button" class="pill-btn" data-village="पिपरी खुर्द">पिपरी खुर्द</button>
-              </div>
-              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="या कोई अन्य गाँव / शहर लिखें" required autocomplete="off" />
+              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="गाँव या शहर का नाम लिखें" required autocomplete="off" />
               <datalist id="villageSuggestions"></datalist>
             </div>
 
@@ -1328,7 +1401,7 @@
   <div class="modal-backdrop" id="shareBackdrop">
     <div class="modal-box">
       <div class="modal-title">इस बुक का लाइव लिंक शेयर करें</div>
-      <div class="modal-desc">यह लिंक जिसे भी भेजेंगे, वह इस न्योता बुक को खोलकर लाइव एंट्री जोड़ या देख सकेगा।</div>
+      <div class="modal-desc">यह लिंक जिसे भी भेजेंगे, वह 4-अंक का PIN डालकर इस न्योता बुक में लाइव एंट्री जोड़ और देख सकेगा। (PIN सिर्फ़ भरोसेमंद लोगों को ही बताएँ।)</div>
       <div class="share-link-box" id="shareUrlBox"></div>
       <div class="modal-actions">
         <button type="button" class="m-btn" id="closeShareModal">बंद करें</button>
@@ -1382,6 +1455,7 @@
     // ================= STATE =================
     const RECENT_BOOKS_KEY = "nyota_recent_books_v1";
     let currentBookId = null;
+    let currentBookPin = null;
     let bookTitle = "न्योता बुक";
     let bookSubtitle = "तिलक एवं शुभ विवाह शगुन रजिस्टर";
     let entries = [];
@@ -1438,6 +1512,14 @@
       localStorage.setItem(RECENT_BOOKS_KEY, JSON.stringify(list));
     }
 
+    window.removeRecentBook = function (e, id) {
+      e.stopPropagation();
+      let list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
+      list = list.filter((b) => b.id !== id);
+      localStorage.setItem(RECENT_BOOKS_KEY, JSON.stringify(list));
+      renderRecentBooks();
+    };
+
     function renderRecentBooks() {
       const list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
       const card = document.getElementById("recentBooksCard");
@@ -1455,13 +1537,16 @@
             <div class="recent-title">${escapeHtml(b.title)}</div>
             <div class="recent-id">ID: ${escapeHtml(b.id)}</div>
           </div>
-          <span class="btn-xs dark">खोलें</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="btn-xs dark">खोलें</span>
+            <button type="button" class="btn-xs" title="लिस्ट से हटाएँ" onclick="window.removeRecentBook(event, '${escapeHtml(b.id)}')">×</button>
+          </div>
         </div>`
         )
         .join("");
     }
 
-    // ================= ROUTING (LAUNCHER VS BOOK) =================
+    // ================= ROUTING (LAUNCHER VS PIN LOCK VS BOOK) =================
     window.openBookById = function (id) {
       const cleanId = id.trim();
       if (!cleanId) return;
@@ -1477,6 +1562,7 @@
         unsubscribeBook = null;
       }
       currentBookId = null;
+      currentBookPin = null;
       const url = new URL(window.location.href);
       url.searchParams.delete("book");
       url.searchParams.delete("id");
@@ -1485,34 +1571,99 @@
     }
 
     document.getElementById("switchBookBtn").addEventListener("click", goToLauncher);
+    document.getElementById("pinBackBtn").addEventListener("click", goToLauncher);
     window.addEventListener("popstate", bootFromUrl);
 
-    function bootFromUrl() {
+    document.getElementById("lockBookBtn").addEventListener("click", () => {
+      if (!currentBookId) return;
+      sessionStorage.removeItem("nyota_unlocked_" + currentBookId);
+      showToast("बुक लॉक हो गई।");
+      bootFromUrl();
+    });
+
+    async function bootFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const bookParam = (params.get("book") || params.get("id") || "").trim();
 
       const launcherEl = document.getElementById("launcherView");
+      const pinEl = document.getElementById("pinLockView");
       const appEl = document.getElementById("appView");
 
       if (!bookParam) {
         document.body.classList.remove("in-book");
         launcherEl.style.display = "flex";
+        pinEl.style.display = "none";
         appEl.style.display = "none";
         renderRecentBooks();
-      } else {
+        return;
+      }
+
+      // Check Book & PIN before showing app
+      launcherEl.style.display = "none";
+      const bookRef = doc(db, "nyota_books", bookParam);
+
+      try {
+        const snap = await getDoc(bookRef);
+        if (!snap.exists()) {
+          showToast("यह बुक ID नहीं मिली। नई बुक बनाएँ।");
+          goToLauncher();
+          return;
+        }
+        const data = snap.data();
+        const savedPin = data.pin ? String(data.pin) : "";
+        const isUnlocked = !savedPin || sessionStorage.getItem("nyota_unlocked_" + bookParam) === savedPin;
+
+        if (!isUnlocked) {
+          currentBookId = bookParam;
+          currentBookPin = savedPin;
+          document.body.classList.remove("in-book");
+          appEl.style.display = "none";
+          pinEl.style.display = "flex";
+          document.getElementById("pinBookTitle").textContent = data.title || "न्योता बुक";
+          document.getElementById("pinUnlockInput").value = "";
+          document.getElementById("pinErrorMsg").textContent = "";
+          setTimeout(() => document.getElementById("pinUnlockInput").focus(), 100);
+          return;
+        }
+
+        // Unlocked -> Open App
+        pinEl.style.display = "none";
         document.body.classList.add("in-book");
-        launcherEl.style.display = "none";
         appEl.style.display = "block";
+        document.getElementById("lockBookBtn").style.display = savedPin ? "inline-flex" : "none";
         connectToBook(bookParam);
+      } catch (err) {
+        console.error(err);
+        showToast("कनेक्शन में दिक्कत आई, दोबारा कोशिश करें।");
       }
     }
+
+    // ================= PIN UNLOCK HANDLER =================
+    document.getElementById("pinUnlockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("pinUnlockInput").value.trim();
+      if (entered === currentBookPin) {
+        sessionStorage.setItem("nyota_unlocked_" + currentBookId, currentBookPin);
+        bootFromUrl();
+      } else {
+        document.getElementById("pinErrorMsg").textContent = "गलत PIN! कृपया सही 4-अंक का PIN डालें।";
+        document.getElementById("pinUnlockInput").value = "";
+        document.getElementById("pinUnlockInput").focus();
+      }
+    });
 
     // ================= CREATE / JOIN BOOK =================
     document.getElementById("createBookForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = document.getElementById("newBookTitle").value.trim();
       const subtitle = document.getElementById("newBookSub").value.trim() || "तिलक एवं शुभ विवाह शगुन रजिस्टर";
+      const pin = document.getElementById("newBookPin").value.trim();
+
       if (!title) return;
+      if (!/^\d{4}$/.test(pin)) {
+        showToast("कृपया ठीक 4 अंकों का PIN सेट करें।");
+        return;
+      }
 
       const btn = document.getElementById("createBookBtn");
       btn.disabled = true;
@@ -1524,15 +1675,17 @@
         await setDoc(bookRef, {
           title,
           subtitle,
+          pin,
           createdAt: new Date().toISOString(),
           entries: [],
           deletedEntries: [],
           archivedRegisters: []
         });
         saveRecentBook(newId, title);
+        sessionStorage.setItem("nyota_unlocked_" + newId, pin);
         e.target.reset();
         window.openBookById(newId);
-        showToast("नई न्योता बुक तैयार हो गई!");
+        showToast("PIN सुरक्षित नई बुक तैयार हो गई!");
       } catch (err) {
         console.error(err);
         showToast("कनेक्शन में दिक्कत आई, कृपया दोबारा प्रयास करें।");
@@ -1557,7 +1710,7 @@
     });
 
     // ================= LIVE FIRESTORE CONNECTION =================
-    async function connectToBook(bookId) {
+    function connectToBook(bookId) {
       if (unsubscribeBook) unsubscribeBook();
       currentBookId = bookId;
 
@@ -1568,23 +1721,6 @@
       document.getElementById("bookIdTag").textContent = "ID: " + bookId;
 
       const bookRef = doc(db, "nyota_books", bookId);
-
-      // Ensure document exists if opened directly with a custom ?book=name
-      try {
-        const snap = await getDoc(bookRef);
-        if (!snap.exists()) {
-          await setDoc(bookRef, {
-            title: "न्योता बुक",
-            subtitle: "तिलक एवं शुभ विवाह शगुन रजिस्टर",
-            createdAt: new Date().toISOString(),
-            entries: [],
-            deletedEntries: [],
-            archivedRegisters: []
-          });
-        }
-      } catch (err) {
-        console.error(err);
-      }
 
       unsubscribeBook = onSnapshot(
         bookRef,
@@ -1618,7 +1754,7 @@
         (err) => {
           console.error(err);
           syncDot.classList.add("connecting");
-          syncText.textContent = "कनेक्शन त्रुटि — Rules चेक करें";
+          syncText.textContent = "कनेक्शन त्रुटि";
           showToast("डेटाबेस से जुड़ने में समस्या आई।");
         }
       );
@@ -1647,7 +1783,7 @@
 
     document.getElementById("shareWaLinkBtn").addEventListener("click", () => {
       const url = getBookShareUrl(currentBookId);
-      const msg = `*${bookTitle}* — डिजिटल न्योता बुक\nइस लिंक से आप लाइव न्योता एंट्री जोड़ और देख सकते हैं:\n${url}`;
+      const msg = `*${bookTitle}* — डिजिटल न्योता बुक\nइस लिंक से आप लाइव न्योता एंट्री जोड़ और देख सकते हैं (खोलने के लिए PIN की ज़रूरत होगी):\n${url}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     });
 
@@ -1710,30 +1846,10 @@
       });
     });
 
-    // ================= QUICK VILLAGE, AMOUNT & GIFTS =================
+    // ================= QUICK AMOUNT & GIFTS =================
     const guestVillageInput = document.getElementById("guestVillage");
-    document.querySelectorAll(".pill-btn[data-village]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const v = btn.dataset.village;
-        if (guestVillageInput.value.trim() === v) {
-          guestVillageInput.value = "";
-          btn.classList.remove("selected");
-        } else {
-          guestVillageInput.value = v;
-          document.querySelectorAll(".pill-btn[data-village]").forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
-        }
-      });
-    });
-
-    guestVillageInput.addEventListener("input", () => {
-      const val = guestVillageInput.value.trim();
-      document.querySelectorAll(".pill-btn[data-village]").forEach((b) => {
-        b.classList.toggle("selected", b.dataset.village === val);
-      });
-    });
-
     const customAmountInput = document.getElementById("customAmount");
+
     document.querySelectorAll(".amt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const amt = Number(btn.dataset.amt);
@@ -1815,7 +1931,7 @@
         e.target.reset();
         selectedQuickAmt = 0;
         selectedGifts.clear();
-        document.querySelectorAll(".amt-btn, .chip, .pill-btn").forEach((el) => el.classList.remove("selected"));
+        document.querySelectorAll(".amt-btn, .chip").forEach((el) => el.classList.remove("selected"));
         document.getElementById("guestName").focus();
         showToast("एंट्री लाइव सेव हो गई!");
       } catch (err) {
@@ -1837,7 +1953,7 @@
     }
 
     function updateVillageDatalist() {
-      const villages = [...new Set(["पिपरी खुर्द", ...entries.map((e) => e.village).filter(Boolean)])];
+      const villages = [...new Set(entries.map((e) => e.village).filter(Boolean))];
       document.getElementById("villageSuggestions").innerHTML = villages
         .map((v) => `<option value="${escapeHtml(v)}">`)
         .join("");

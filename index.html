@@ -1032,7 +1032,7 @@
   <div id="launcherView">
     <div class="launcher-hero">
       <div class="launcher-hero-inner">
-        <div class="hero-badge"><span class="dot-live"></span> क्लाउड लाइव सिंक • PIN सुरक्षित</div>
+        <div class="hero-badge"><span class="dot-live"></span> लाइव सिंक • PIN सुरक्षित</div>
         <h1>न्योता बुक</h1>
         <p>हर शादी या कार्यक्रम के लिए अलग डिजिटल शगुन रजिस्टर बनाएँ। PIN सेट करें और लिंक शेयर कर परिवार के साथ लाइव एंट्री करें।</p>
       </div>
@@ -1044,15 +1044,15 @@
         <form id="createBookForm">
           <div class="field">
             <label for="newBookTitle">कार्यक्रम / परिवार का नाम *</label>
-            <input type="text" id="newBookTitle" class="input" placeholder="जैसे: शर्मा परिवार शुभ विवाह" required autocomplete="off" />
+            <input type="text" id="newBookTitle" class="input" placeholder="................" required autocomplete="off" />
           </div>
           <div class="field">
-            <label for="newBookSub">स्थान या उपशीर्षक (वैकल्पिक)</label>
-            <input type="text" id="newBookSub" class="input" placeholder="जैसे: तिलक एवं विवाह • 2027" autocomplete="off" />
+            <label for="newBookSub">स्थान(वैकल्पिक)</label>
+            <input type="text" id="newBookSub" class="input" placeholder="................" autocomplete="off" />
           </div>
           <div class="field">
             <label for="newBookPin">4-अंक का सुरक्षा PIN सेट करें *</label>
-            <input type="password" id="newBookPin" class="input" placeholder="जैसे: 2580 (केवल 4 अंक)" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
+            <input type="password" id="newBookPin" class="input" placeholder="केवल 4 अंक" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
           </div>
           <button type="submit" class="btn-save" id="createBookBtn">नई बुक बनाएँ और लिंक पाएँ</button>
         </form>
@@ -1136,7 +1136,7 @@
             <div class="kpi-val money" id="statCash">₹0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">कपड़े / उपहार</div>
+            <div class="kpi-label">उपहार</div>
             <div class="kpi-val" id="statGifts">0</div>
           </div>
         </div>
@@ -1163,7 +1163,7 @@
             </div>
 
             <div class="field">
-              <label for="guestRelation">रिश्ता / नोट (वैकल्पिक)</label>
+              <label for="guestRelation">रिश्ता(वैकल्पिक)</label>
               <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र / पड़ोसी" autocomplete="off" />
             </div>
 
@@ -1176,23 +1176,21 @@
                 <button type="button" class="amt-btn" data-amt="201">₹201</button>
                 <button type="button" class="amt-btn" data-amt="251">₹251</button>
                 <button type="button" class="amt-btn" data-amt="501">₹501</button>
+                <button type="button" class="amt-btn" data-amt="1100">₹1001</button>
                 <button type="button" class="amt-btn" data-amt="1100">₹1100</button>
                 <button type="button" class="amt-btn" data-amt="2100">₹2100</button>
               </div>
-              <input type="number" id="customAmount" class="input" placeholder="कम या ज़्यादा राशि यहाँ लिखें (जैसे: 21, 5100)" min="0" inputmode="numeric" />
+              <input type="number" id="customAmount" class="input" placeholder="कम या ज़्यादा राशि यहाँ लिखें" min="0" inputmode="numeric" />
             </div>
 
             <div class="field">
-              <label>कपड़े / उपहार (वैकल्पिक)</label>
+              <label>उपहार</label>
               <div class="chip-wrap">
                 <button type="button" class="chip" data-gift="पैंट-शर्ट">पैंट-शर्ट</button>
                 <button type="button" class="chip" data-gift="साड़ी">साड़ी</button>
-                <button type="button" class="chip" data-gift="शॉल">शॉल</button>
-                <button type="button" class="chip" data-gift="घड़ी">घड़ी</button>
                 <button type="button" class="chip" data-gift="बर्तन सेट">बर्तन सेट</button>
-                <button type="button" class="chip" data-gift="अंगूठी/चाँदी">अंगूठी/चाँदी</button>
               </div>
-              <input type="text" id="customGift" class="input" placeholder="अन्य उपहार लिखें (यदि हो)" autocomplete="off" />
+              <input type="text" id="customGift" class="input" placeholder="उपहार लिखें" autocomplete="off" />
             </div>
 
             <button type="submit" class="btn-save" id="saveEntryBtn">एंट्री सेव करें</button>
@@ -1213,7 +1211,7 @@
         <div class="card">
           <div class="card-title">
             बैकअप और शेयर
-            <span class="sub-note">बिना प्रिंटर के</span>
+            <span class="sub-note">Print</span>
           </div>
 
           <div class="backup-grid">
@@ -1239,7 +1237,7 @@
                 </svg>
               </div>
               <div class="tile-h" id="pdfBtnTitle">डायरेक्ट PDF सेव</div>
-              <div class="tile-p">फ़ोन में सीधे सेव</div>
+              <div class="tile-p">फ़ोन में सेव</div>
             </button>
           </div>
 

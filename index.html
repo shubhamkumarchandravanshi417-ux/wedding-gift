@@ -1,1 +1,1424 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>डिजिटल न्योता रजिस्टर | Shagun & Nyota Book</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* ================= HEADER & LIVE STATS ================= */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 16px 16px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      max-width: 560px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #bfdbfe;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .stats-grid {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-val.green {
+      color: #6ee7b7;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .card-heading::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--primary);
+    }
+
+    /* ================= FORM ELEMENTS ================= */
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Quick Amount 4x2 Grid */
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .amt-btn {
+      padding: 10px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .amt-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .amt-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Quick Gift Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+      background: var(--amber-soft);
+      color: #92400e;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip.selected {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= REGISTER LIST ================= */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .entry-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .entry-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .entry-gift {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .entry-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .money-badge {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-del {
+      border: 1px solid #fecaca;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-restore {
+      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ================= REPORT: VILLAGE SUMMARY ================= */
+    .village-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+
+    .village-row:last-child {
+      border-bottom: none;
+    }
+
+    .v-name {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .v-count {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .v-amt {
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    /* ================= PREMIUM BACKUP & SHARE UI ================= */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .action-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .action-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .action-tile.excel {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .action-tile.pdf {
+      border-color: #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .excel .tile-icon {
+      background: #dcfce7;
+      color: #059669;
+    }
+
+    .pdf .tile-icon {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .tile-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .tile-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    .wa-row-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wa-row-btn:hover {
+      background: #dcfce7;
+    }
+
+    .wa-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .new-reg-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed #93c5fd;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= ARCHIVE SUB-TABS ================= */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab-btn {
+      padding: 9px 6px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .arch-reg-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .arch-reg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .arch-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* ================= BOTTOM 4-TAB NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 30;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: calc(50% - 22px);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 18px;
+    }
+
+    /* ================= CONFIRMATION MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.86rem;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .m-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .m-btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .m-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Print Styling for PDF Export */
+    @media print {
+      .app-header, .bottom-nav, .search-row, .btn-del, #tab-entry, #tab-report, #tab-archive {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      #tab-register {
+        display: block !important;
+      }
+      .entry-item {
+        break-inside: avoid;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">डिजिटल न्योता रजिस्टर</div>
+        <div class="brand-sub" id="activeRegisterLabel">तिलक एवं शुभ विवाह समारोह</div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span> ऑफ़लाइन सुरक्षित
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">कुल लोग</div>
+        <div class="stat-val" id="statCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">कुल नकद राशि</div>
+        <div class="stat-val green" id="statCash">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">कपड़े / उपहार</div>
+        <div class="stat-val" id="statGifts">0</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= TAB 1: NEW ENTRY ================= -->
+    <section class="tab-panel active" id="tab-entry">
+      <div class="card">
+        <div class="card-heading">नई न्योता एंट्री जोड़ें</div>
+
+        <form id="entryForm">
+          <div class="field">
+            <label for="guestName">अतिथि का नाम *</label>
+            <input type="text" id="guestName" class="input" placeholder="जैसे: श्री राजेश कुमार" required autocomplete="off" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="guestVillage">गाँव / शहर *</label>
+              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="जैसे: नगर उंटारी" required autocomplete="off" />
+              <datalist id="villageSuggestions"></datalist>
+            </div>
+            <div class="field">
+              <label for="guestRelation">रिश्ता / नोट (वैकल्पिक)</label>
+              <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>नकद राशि चुनें (₹)</label>
+            <div class="amount-grid" id="amountGrid">
+              <button type="button" class="amt-btn" data-amt="51">₹51</button>
+              <button type="button" class="amt-btn" data-amt="101">₹101</button>
+              <button type="button" class="amt-btn" data-amt="151">₹151</button>
+              <button type="button" class="amt-btn" data-amt="201">₹201</button>
+              <button type="button" class="amt-btn" data-amt="251">₹251</button>
+              <button type="button" class="amt-btn" data-amt="501">₹501</button>
+              <button type="button" class="amt-btn" data-amt="1100">₹1100</button>
+              <button type="button" class="amt-btn" data-amt="2100">₹2100</button>
+            </div>
+            <input type="number" id="customAmount" class="input" placeholder="या कम / ज़्यादा राशि यहाँ लिखें (जैसे: 21, 5100)" min="0" inputmode="numeric" />
+          </div>
+
+          <div class="field">
+            <label>कपड़े / उपहार (वैकल्पिक)</label>
+            <div class="chip-wrap" id="giftChips">
+              <button type="button" class="chip" data-gift="पैंट-शर्ट">पैंट-शर्ट</button>
+              <button type="button" class="chip" data-gift="साड़ी">साड़ी</button>
+              <button type="button" class="chip" data-gift="शॉल">शॉल</button>
+              <button type="button" class="chip" data-gift="घड़ी">घड़ी</button>
+              <button type="button" class="chip" data-gift="बर्तन सेट">बर्तन सेट</button>
+              <button type="button" class="chip" data-gift="अंगूठी/चाँदी">अंगूठी/चाँदी</button>
+            </div>
+            <input type="text" id="customGift" class="input" placeholder="अन्य उपहार लिखें (यदि हो)" autocomplete="off" />
+          </div>
+
+          <button type="submit" class="btn-primary">एंट्री सेव करें</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: REGISTER ================= -->
+    <section class="tab-panel" id="tab-register">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="input" placeholder="नाम, गाँव या उपहार खोजें..." />
+      </div>
+      <div class="entry-list" id="entryList"></div>
+    </section>
+
+    <!-- ================= TAB 3: REPORT & BACKUP ================= -->
+    <section class="tab-panel" id="tab-report">
+      <div class="card">
+        <div class="card-heading">बैकअप और शेयर</div>
+
+        <div class="backup-grid">
+          <button type="button" class="action-tile excel" id="exportCsvBtn">
+            <div class="tile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="16" y2="17"/>
+              </svg>
+            </div>
+            <div class="tile-title">Excel (CSV)</div>
+            <div class="tile-sub">शीट डाउनलोड करें</div>
+          </button>
+
+          <button type="button" class="action-tile pdf" id="printPdfBtn">
+            <div class="tile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+            </div>
+            <div class="tile-title">प्रिंट / PDF</div>
+            <div class="tile-sub">PDF सेव या प्रिंट करें</div>
+          </button>
+        </div>
+
+        <button type="button" class="wa-row-btn" id="waShareBtn">
+          <span class="wa-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp पर सारांश भेजें
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-heading">नया रजिस्टर शुरू करें</div>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+          मौजूदा पूरा रजिस्टर सुरक्षित रूप से <strong>आर्काइव</strong> में सेव हो जाएगा और मुख्य पेज नए कार्यक्रम के लिए साफ़ हो जाएगा। आपका कोई डेटा नहीं मिटेगा।
+        </p>
+        <button type="button" class="new-reg-btn" id="startNewRegBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>
+          </svg>
+          नया रजिस्टर शुरू करें (मौजूदा आर्काइव करें)
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-heading">गाँव / शहर के अनुसार हिसाब</div>
+        <div id="villageSummary"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: ARCHIVE ================= -->
+    <section class="tab-panel" id="tab-archive">
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-sub="deleted">हटाई गई एंट्रीज़</button>
+        <button type="button" class="sub-tab-btn" data-sub="registers">आर्काइव्ड रजिस्टर्स</button>
+      </div>
+
+      <div id="archiveDeletedList"></div>
+      <div id="archiveRegistersList" style="display:none;"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM 4-TAB NAVIGATION ================= -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="entry">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      एंट्री
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="register">
+      <span class="nav-badge" id="navCountBadge">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      रजिस्टर
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="report">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      रिपोर्ट
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="archive">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>
+      </svg>
+      आर्काइव
+    </button>
+  </nav>
+
+  <!-- ================= CONFIRMATION MODAL ================= -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">पुष्टि करें</div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div id="modalInputWrap" style="display:none;">
+        <input type="text" id="modalInput" class="input" placeholder="रजिस्टर का नाम (जैसे: रवि तिलक 2027)" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn" id="modalCancel">रद्द करें</button>
+        <button type="button" class="m-btn danger" id="modalConfirm">हाँ, आगे बढ़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "nyota_active_entries_v2";
+    const DELETED_KEY = "nyota_deleted_entries_v2";
+    const ARCHIVED_REGS_KEY = "nyota_archived_registers_v2";
+
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let deletedEntries = JSON.parse(localStorage.getItem(DELETED_KEY) || "[]");
+    let archivedRegisters = JSON.parse(localStorage.getItem(ARCHIVED_REGS_KEY) || "[]");
+
+    let selectedQuickAmt = 0;
+    let selectedGifts = new Set();
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(DELETED_KEY, JSON.stringify(deletedEntries));
+      localStorage.setItem(ARCHIVED_REGS_KEY, JSON.stringify(archivedRegisters));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function formatINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    // ================= MODAL SYSTEM =================
+    let modalCallback = null;
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalInputWrap = document.getElementById("modalInputWrap");
+    const modalInput = document.getElementById("modalInput");
+    const modalConfirm = document.getElementById("modalConfirm");
+
+    function openModal({ title, desc, confirmText, confirmClass = "danger", showInput = false, defaultInput = "", onConfirm }) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalConfirm.textContent = confirmText;
+      modalConfirm.className = "m-btn " + confirmClass;
+      modalInputWrap.style.display = showInput ? "block" : "none";
+      modalInput.value = defaultInput;
+      modalCallback = onConfirm;
+      modalBackdrop.classList.add("open");
+      if (showInput) setTimeout(() => modalInput.focus(), 80);
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalCancel").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+    modalConfirm.addEventListener("click", () => {
+      if (modalCallback) modalCallback(modalInput.value.trim());
+      closeModal();
+    });
+
+    // ================= TAB NAVIGATION =================
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + target));
+        if (target === "register") renderEntries();
+        if (target === "report") renderVillageSummary();
+        if (target === "archive") renderArchive();
+      });
+    });
+
+    // Archive Sub-tabs
+    document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        const sub = btn.dataset.sub;
+        document.getElementById("archiveDeletedList").style.display = sub === "deleted" ? "block" : "none";
+        document.getElementById("archiveRegistersList").style.display = sub === "registers" ? "block" : "none";
+      });
+    });
+
+    // ================= QUICK AMOUNT & GIFT CHIPS =================
+    const customAmountInput = document.getElementById("customAmount");
+    document.querySelectorAll(".amt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amt = Number(btn.dataset.amt);
+        if (selectedQuickAmt === amt) {
+          selectedQuickAmt = 0;
+          btn.classList.remove("selected");
+          customAmountInput.value = "";
+        } else {
+          selectedQuickAmt = amt;
+          document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          customAmountInput.value = amt;
+        }
+      });
+    });
+
+    customAmountInput.addEventListener("input", () => {
+      selectedQuickAmt = Number(customAmountInput.value) || 0;
+      document.querySelectorAll(".amt-btn").forEach((b) => {
+        b.classList.toggle("selected", Number(b.dataset.amt) === selectedQuickAmt);
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const g = chip.dataset.gift;
+        if (selectedGifts.has(g)) {
+          selectedGifts.delete(g);
+          chip.classList.remove("selected");
+        } else {
+          selectedGifts.add(g);
+          chip.classList.add("selected");
+        }
+      });
+    });
+
+    // ================= ADD ENTRY =================
+    document.getElementById("entryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const village = document.getElementById("guestVillage").value.trim();
+      const relation = document.getElementById("guestRelation").value.trim();
+      const amount = Number(customAmountInput.value) || 0;
+      const extraGift = document.getElementById("customGift").value.trim();
+
+      const giftArr = Array.from(selectedGifts);
+      if (extraGift) giftArr.push(extraGift);
+      const giftText = giftArr.join(", ");
+
+      if (!name || !village) {
+        showToast("कृपया नाम और गाँव/शहर भरें।");
+        return;
+      }
+      if (amount <= 0 && !giftText) {
+        showToast("कृपया नकद राशि या उपहार में से कुछ जोड़ें।");
+        return;
+      }
+
+      entries.unshift({
+        id: Date.now().toString(),
+        name,
+        village,
+        relation,
+        amount,
+        gift: giftText,
+        time: new Date().toLocaleString("hi-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+      });
+
+      saveAll();
+      updateStats();
+      updateVillageDatalist();
+
+      // Reset form
+      e.target.reset();
+      selectedQuickAmt = 0;
+      selectedGifts.clear();
+      document.querySelectorAll(".amt-btn, .chip").forEach((el) => el.classList.remove("selected"));
+      document.getElementById("guestName").focus();
+      showToast("एंट्री सुरक्षित रूप से सेव हो गई!");
+    });
+
+    // ================= STATS & DATALIST =================
+    function updateStats() {
+      const totalCash = entries.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+      const totalGifts = entries.filter((item) => item.gift && item.gift.trim() !== "").length;
+      document.getElementById("statCount").textContent = entries.length;
+      document.getElementById("statCash").textContent = formatINR(totalCash);
+      document.getElementById("statGifts").textContent = totalGifts;
+      document.getElementById("navCountBadge").textContent = entries.length;
+    }
+
+    function updateVillageDatalist() {
+      const villages = [...new Set(entries.map((e) => e.village).filter(Boolean))];
+      document.getElementById("villageSuggestions").innerHTML = villages
+        .map((v) => `<option value="${v.replace(/"/g, "&quot;")}">`)
+        .join("");
+    }
+
+    // ================= RENDER REGISTER =================
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", renderEntries);
+
+    function renderEntries() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = entries.filter(
+        (e) =>
+          e.name.toLowerCase().includes(q) ||
+          e.village.toLowerCase().includes(q) ||
+          (e.gift && e.gift.toLowerCase().includes(q)) ||
+          (e.relation && e.relation.toLowerCase().includes(q))
+      );
+
+      const container = document.getElementById("entryList");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">कोई एंट्री नहीं मिली।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (item) => `
+        <div class="entry-item">
+          <div>
+            <div class="entry-name">${item.name}</div>
+            <div class="entry-meta">${item.village}${item.relation ? " • " + item.relation : ""} • ${item.time}</div>
+            ${item.gift ? `<span class="entry-gift">${item.gift}</span>` : ""}
+          </div>
+          <div class="entry-right">
+            ${item.amount > 0 ? `<span class="money-badge">${formatINR(item.amount)}</span>` : ""}
+            <button type="button" class="btn-del" onclick="confirmDeleteEntry('${item.id}')">हटाएँ</button>
+          </div>
+        </div>`
+        )
+        .join("");
+    }
+
+    // Delete with Confirmation -> Move to Archive
+    window.confirmDeleteEntry = function (id) {
+      const item = entries.find((e) => e.id === id);
+      if (!item) return;
+
+      openModal({
+        title: "एंट्री आर्काइव में भेजें?",
+        desc: `क्या आप "${item.name}" (${formatINR(item.amount)}) को मुख्य रजिस्टर से हटाना चाहते हैं? यह डेटा मिटेगा नहीं—आर्काइव में सुरक्षित रहेगा।`,
+        confirmText: "हाँ, आर्काइव करें",
+        confirmClass: "danger",
+        onConfirm: () => {
+          entries = entries.filter((e) => e.id !== id);
+          deletedEntries.unshift({ ...item, deletedAt: new Date().toLocaleString("hi-IN") });
+          saveAll();
+          updateStats();
+          renderEntries();
+          showToast("एंट्री आर्काइव में सुरक्षित कर दी गई।");
+        }
+      });
+    };
+
+    // ================= VILLAGE SUMMARY =================
+    function renderVillageSummary() {
+      const map = {};
+      entries.forEach((e) => {
+        if (!map[e.village]) map[e.village] = { count: 0, cash: 0 };
+        map[e.village].count += 1;
+        map[e.village].cash += Number(e.amount) || 0;
+      });
+
+      const list = Object.entries(map).sort((a, b) => b[1].cash - a[1].cash);
+      const box = document.getElementById("villageSummary");
+
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-state" style="padding:18px;">अभी कोई डेटा नहीं है।</div>`;
+        return;
+      }
+
+      box.innerHTML = list
+        .map(
+          ([village, info]) => `
+        <div class="village-row">
+          <div>
+            <div class="v-name">${village}</div>
+            <div class="v-count">${info.count} लोग</div>
+          </div>
+          <div class="v-amt">${formatINR(info.cash)}</div>
+        </div>`
+        )
+        .join("");
+    }
+
+    // ================= START NEW REGISTER (ARCHIVE CURRENT) =================
+    document.getElementById("startNewRegBtn").addEventListener("click", () => {
+      if (!entries.length) {
+        showToast("मौजूदा रजिस्टर पहले से खाली है।");
+        return;
+      }
+
+      const defaultName = "न्योता रजिस्टर - " + new Date().toLocaleDateString("hi-IN");
+      openModal({
+        title: "नया रजिस्टर शुरू करें",
+        desc: `मौजूदा ${entries.length} एंट्रीज़ को नाम देकर आर्काइव में सुरक्षित करें, ताकि आप नया रजिस्टर शुरू कर सकें:`,
+        confirmText: "आर्काइव कर नया शुरू करें",
+        confirmClass: "primary",
+        showInput: true,
+        defaultInput: defaultName,
+        onConfirm: (regName) => {
+          const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+          archivedRegisters.unshift({
+            id: "reg_" + Date.now(),
+            name: regName || defaultName,
+            archivedAt: new Date().toLocaleString("hi-IN"),
+            count: entries.length,
+            totalCash,
+            entries: [...entries]
+          });
+          entries = [];
+          saveAll();
+          updateStats();
+          renderVillageSummary();
+          showToast("पुराना रजिस्टर आर्काइव हो गया! अब नया शुरू करें।");
+        }
+      });
+    });
+
+    // ================= RENDER ARCHIVE =================
+    function renderArchive() {
+      const delBox = document.getElementById("archiveDeletedList");
+      if (!deletedEntries.length) {
+        delBox.innerHTML = `<div class="empty-state">कोई हटाई गई एंट्री नहीं है।</div>`;
+      } else {
+        delBox.innerHTML = deletedEntries
+          .map(
+            (item) => `
+          <div class="entry-item" style="margin-bottom:10px;">
+            <div>
+              <div class="entry-name">${item.name}</div>
+              <div class="entry-meta">${item.village} • हटाया: ${item.deletedAt}</div>
+              ${item.gift ? `<span class="entry-gift">${item.gift}</span>` : ""}
+            </div>
+            <div class="entry-right">
+              ${item.amount > 0 ? `<span class="money-badge">${formatINR(item.amount)}</span>` : ""}
+              <button type="button" class="btn-restore" onclick="restoreDeletedEntry('${item.id}')">वापस लाएँ</button>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+
+      const regBox = document.getElementById("archiveRegistersList");
+      if (!archivedRegisters.length) {
+        regBox.innerHTML = `<div class="empty-state">अभी कोई आर्काइव्ड रजिस्टर नहीं है।</div>`;
+      } else {
+        regBox.innerHTML = archivedRegisters
+          .map(
+            (reg) => `
+          <div class="arch-reg-card">
+            <div class="arch-reg-top">
+              <div>
+                <div class="entry-name">${reg.name}</div>
+                <div class="entry-meta">${reg.count} लोग • सेव: ${reg.archivedAt}</div>
+              </div>
+              <span class="money-badge">${formatINR(reg.totalCash)}</span>
+            </div>
+            <div class="arch-actions">
+              <button type="button" class="btn-restore" onclick="restoreArchivedRegister('${reg.id}')">मुख्य पेज पर वापस लाएँ</button>
+              <button type="button" class="btn-restore" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;" onclick="downloadRegisterCsv('${reg.id}')">CSV डाउनलोड</button>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+    }
+
+    window.restoreDeletedEntry = function (id) {
+      const item = deletedEntries.find((e) => e.id === id);
+      if (!item) return;
+      deletedEntries = deletedEntries.filter((e) => e.id !== id);
+      entries.unshift(item);
+      saveAll();
+      updateStats();
+      renderArchive();
+      showToast("एंट्री मुख्य रजिस्टर में वापस आ गई!");
+    };
+
+    window.restoreArchivedRegister = function (regId) {
+      const reg = archivedRegisters.find((r) => r.id === regId);
+      if (!reg) return;
+
+      openModal({
+        title: "आर्काइव्ड रजिस्टर वापस लाएँ?",
+        desc: `"${reg.name}" की ${reg.count} एंट्रीज़ मुख्य रजिस्टर में जुड़ जाएँगी।`,
+        confirmText: "हाँ, वापस लाएँ",
+        confirmClass: "primary",
+        onConfirm: () => {
+          entries = [...reg.entries, ...entries];
+          archivedRegisters = archivedRegisters.filter((r) => r.id !== regId);
+          saveAll();
+          updateStats();
+          renderArchive();
+          showToast("रजिस्टर मुख्य पेज पर वापस आ गया!");
+        }
+      });
+    };
+
+    // ================= EXPORT CSV, PRINT PDF & WHATSAPP =================
+    function generateCsv(dataArray, filename) {
+      if (!dataArray.length) {
+        showToast("डाउनलोड करने के लिए कोई एंट्री नहीं है।");
+        return;
+      }
+      const headers = ["नाम", "गाँव/शहर", "रिश्ता/नोट", "नकद राशि (₹)", "कपड़े/उपहार", "समय"];
+      const rows = dataArray.map((e) => [
+        `"${(e.name || "").replace(/"/g, '""')}"`,
+        `"${(e.village || "").replace(/"/g, '""')}"`,
+        `"${(e.relation || "").replace(/"/g, '""')}"`,
+        e.amount || 0,
+        `"${(e.gift || "").replace(/"/g, '""')}"`,
+        `"${(e.time || "").replace(/"/g, '""')}"`
+      ]);
+      const csv = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      showToast("Excel (CSV) फ़ाइल डाउनलोड हो गई!");
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      generateCsv(entries, `Nyota-Register-${new Date().toISOString().slice(0, 10)}.csv`);
+    });
+
+    window.downloadRegisterCsv = function (regId) {
+      const reg = archivedRegisters.find((r) => r.id === regId);
+      if (reg) generateCsv(reg.entries, `${reg.name.replace(/\s+/g, "-")}.csv`);
+    };
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      if (!entries.length) {
+        showToast("प्रिंट करने के लिए कोई एंट्री नहीं है।");
+        return;
+      }
+      renderEntries();
+      window.print();
+    });
+
+    document.getElementById("waShareBtn").addEventListener("click", () => {
+      const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const totalGifts = entries.filter((e) => e.gift).length;
+      const text =
+        `*डिजिटल न्योता रजिस्टर - सारांश*\n` +
+        `कुल अतिथि: ${entries.length}\n` +
+        `कुल नकद राशि: ${formatINR(totalCash)}\n` +
+        `कपड़े/उपहार: ${totalGifts}\n` +
+        `दिनांक: ${new Date().toLocaleDateString("hi-IN")}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    });
+
+    // Init
+    updateStats();
+    updateVillageDatalist();
+  </script>
+</body>
+</html>

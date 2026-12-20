@@ -1090,7 +1090,7 @@
         <form id="loginBookForm">
           <div class="field">
             <label for="loginBookId">आपकी Custom ID या बुक लिंक *</label>
-            <input type="text" id="loginBookId" class="input" placeholder="जैसे: ravi27 या लिंक पेस्ट करें" required autocomplete="off" />
+            <input type="text" id="loginBookId" class="input" placeholder="जैसे:kumar27 या लिंक पेस्ट करें" required autocomplete="off" />
           </div>
           <div class="field">
             <label for="loginBookPin">4-अंक का PIN *</label>
@@ -1102,21 +1102,21 @@
         <!-- SIGN UP / CREATE PANEL -->
         <form id="createBookForm" style="display:none;">
           <div class="field">
-            <label for="newBookTitle">कार्यक्रम / परिवार का नाम *</label>
+            <label for="newBookTitle">कार्यक्रम * </label>
             <input type="text" id="newBookTitle" class="input" placeholder="जैसे: शर्मा परिवार शुभ विवाह" required autocomplete="off" />
           </div>
           <div class="field">
-            <label for="newBookSub">स्थान(वैकल्पिक)</label>
+            <label for="newBookSub">स्थान</label>
             <input type="text" id="newBookSub" class="input" placeholder="जैसे: तिलक एवं विवाह • 2027" autocomplete="off" />
           </div>
           <div class="field">
-            <label for="newBookCustomId">अपनी छोटी Custom ID चुनें *</label>
+            <label for="newBookCustomId">अपनी ID बनाये *</label>
             <input type="text" id="newBookCustomId" class="input" placeholder="जैसे: ravi27 (सिर्फ़ a-z, 0-9, -)" required autocomplete="off" style="font-family:'DM Sans',sans-serif;" />
             <div class="id-hint">आपका छोटा लिंक बनेगा: <strong>?book=</strong><span id="idPreview">your-id</span></div>
           </div>
           <div class="field">
             <label for="newBookPin">4-अंक का सुरक्षा PIN सेट करें *</label>
-            <input type="password" id="newBookPin" class="input" placeholder="जैसे: 2580 (केवल 4 अंक)" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
+            <input type="password" id="newBookPin" class="input" placeholder="केवल 4 अंक" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
           </div>
           <button type="submit" class="btn-save" id="createBookBtn">नई बुक बनाएँ और लिंक पाएँ</button>
         </form>

@@ -9,6 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Direct PDF & Master Excel (.xlsx) Libraries (with offline fallbacks) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
   <style>
     :root {
       --navy: #0f172a;
@@ -212,10 +217,37 @@
       background: #ffffff;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* Quick Village Button */
+    .village-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .village-btn {
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .village-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .village-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
     }
 
     /* Quick Amount 4x2 Grid */
@@ -453,6 +485,11 @@
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
 
+    .action-tile:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .action-tile.excel {
       border-color: #a7f3d0;
       background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
@@ -505,9 +542,10 @@
       background: #f0fdf4;
       color: #166534;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      margin-bottom: 10px;
       transition: all 0.2s ease;
     }
 
@@ -515,10 +553,40 @@
       background: #dcfce7;
     }
 
-    .wa-left {
+    .master-excel-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid #93c5fd;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .master-excel-btn:hover {
+      background: #dbeafe;
+    }
+
+    .row-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-align: left;
+    }
+
+    .row-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 1px;
     }
 
     .new-reg-btn {
@@ -733,22 +801,16 @@
       opacity: 1;
     }
 
-    /* Print Styling for PDF Export */
-    @media print {
-      .app-header, .bottom-nav, .search-row, .btn-del, #tab-entry, #tab-report, #tab-archive {
-        display: none !important;
-      }
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      #tab-register {
-        display: block !important;
-      }
-      .entry-item {
-        break-inside: avoid;
-        border: 1px solid #cbd5e1;
-      }
+    /* Off-screen Clean Hindi PDF Report Sheet */
+    #pdfExportSheet {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 794px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 32px;
+      font-family: 'Noto Sans Devanagari', sans-serif;
     }
   </style>
 </head>
@@ -795,16 +857,18 @@
             <input type="text" id="guestName" class="input" placeholder="जैसे: श्री राजेश कुमार" required autocomplete="off" />
           </div>
 
-          <div class="row-2">
-            <div class="field">
-              <label for="guestVillage">गाँव / शहर *</label>
-              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="जैसे: नगर उंटारी" required autocomplete="off" />
-              <datalist id="villageSuggestions"></datalist>
+          <div class="field">
+            <label for="guestVillage">गाँव / शहर *</label>
+            <div class="village-quick">
+              <button type="button" class="village-btn" data-village="पिपरी खुर्द">पिपरी खुर्द</button>
             </div>
-            <div class="field">
-              <label for="guestRelation">रिश्ता / नोट (वैकल्पिक)</label>
-              <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र" autocomplete="off" />
-            </div>
+            <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="या कोई अन्य गाँव / शहर लिखें" required autocomplete="off" />
+            <datalist id="villageSuggestions"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="guestRelation">रिश्ता / नोट (वैकल्पिक)</label>
+            <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र" autocomplete="off" />
           </div>
 
           <div class="field">
@@ -864,28 +928,49 @@
               </svg>
             </div>
             <div class="tile-title">Excel (CSV)</div>
-            <div class="tile-sub">शीट डाउनलोड करें</div>
+            <div class="tile-sub">मौजूदा शीट डाउनलोड</div>
           </button>
 
-          <button type="button" class="action-tile pdf" id="printPdfBtn">
+          <button type="button" class="action-tile pdf" id="directPdfBtn">
             <div class="tile-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 6 2 18 2 18 9"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8"/>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
             </div>
-            <div class="tile-title">प्रिंट / PDF</div>
-            <div class="tile-sub">PDF सेव या प्रिंट करें</div>
+            <div class="tile-title" id="pdfBtnTitle">डायरेक्ट PDF सेव</div>
+            <div class="tile-sub">बिना प्रिंटर के फ़ाइल सेव</div>
           </button>
         </div>
 
-        <button type="button" class="wa-row-btn" id="waShareBtn">
-          <span class="wa-left">
+        <button type="button" class="wa-row-btn" id="waFileShareBtn">
+          <span class="row-left">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
             </svg>
-            WhatsApp पर सारांश भेजें
+            <span>
+              WhatsApp पर रिपोर्ट फ़ाइल भेजें
+              <span class="row-sub">सीधे PDF रिपोर्ट फ़ाइल शेयर करें</span>
+            </span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <button type="button" class="master-excel-btn" id="masterExcelBtn">
+          <span class="row-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            <span>
+              मास्टर Excel (.xlsx) डाउनलोड करें
+              <span class="row-sub">सक्रिय + सभी आर्काइव डेटा एक ही फ़ाइल में</span>
+            </span>
           </span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
@@ -914,6 +999,25 @@
 
     <!-- ================= TAB 4: ARCHIVE ================= -->
     <section class="tab-panel" id="tab-archive">
+      <div class="card" style="padding:12px;">
+        <button type="button" class="master-excel-btn" id="archiveMasterExcelBtn">
+          <span class="row-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>
+              सभी डेटा का मास्टर Excel (.xlsx)
+              <span class="row-sub">सक्रिय + आर्काइव्ड रजिस्टर्स + हटाई गई एंट्रीज़ एक साथ</span>
+            </span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
       <div class="sub-tabs">
         <button type="button" class="sub-tab-btn active" data-sub="deleted">हटाई गई एंट्रीज़</button>
         <button type="button" class="sub-tab-btn" data-sub="registers">आर्काइव्ड रजिस्टर्स</button>
@@ -972,6 +1076,9 @@
     </div>
   </div>
 
+  <!-- Off-screen Clean Hindi Report Container for PDF -->
+  <div id="pdfExportSheet"></div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -996,11 +1103,19 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function formatINR(num) {
       return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     // ================= MODAL SYSTEM =================
@@ -1048,13 +1163,35 @@
       });
     });
 
-    // Archive Sub-tabs
     document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
         const sub = btn.dataset.sub;
         document.getElementById("archiveDeletedList").style.display = sub === "deleted" ? "block" : "none";
         document.getElementById("archiveRegistersList").style.display = sub === "registers" ? "block" : "none";
+      });
+    });
+
+    // ================= QUICK VILLAGE BUTTON =================
+    const guestVillageInput = document.getElementById("guestVillage");
+    document.querySelectorAll(".village-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.village;
+        if (guestVillageInput.value.trim() === v) {
+          guestVillageInput.value = "";
+          btn.classList.remove("selected");
+        } else {
+          guestVillageInput.value = v;
+          document.querySelectorAll(".village-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        }
+      });
+    });
+
+    guestVillageInput.addEventListener("input", () => {
+      const val = guestVillageInput.value.trim();
+      document.querySelectorAll(".village-btn").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.village === val);
       });
     });
 
@@ -1100,7 +1237,7 @@
     document.getElementById("entryForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("guestName").value.trim();
-      const village = document.getElementById("guestVillage").value.trim();
+      const village = guestVillageInput.value.trim();
       const relation = document.getElementById("guestRelation").value.trim();
       const amount = Number(customAmountInput.value) || 0;
       const extraGift = document.getElementById("customGift").value.trim();
@@ -1132,11 +1269,10 @@
       updateStats();
       updateVillageDatalist();
 
-      // Reset form
       e.target.reset();
       selectedQuickAmt = 0;
       selectedGifts.clear();
-      document.querySelectorAll(".amt-btn, .chip").forEach((el) => el.classList.remove("selected"));
+      document.querySelectorAll(".amt-btn, .chip, .village-btn").forEach((el) => el.classList.remove("selected"));
       document.getElementById("guestName").focus();
       showToast("एंट्री सुरक्षित रूप से सेव हो गई!");
     });
@@ -1152,9 +1288,9 @@
     }
 
     function updateVillageDatalist() {
-      const villages = [...new Set(entries.map((e) => e.village).filter(Boolean))];
+      const villages = [...new Set(["पिपरी खुर्द", ...entries.map((e) => e.village).filter(Boolean)])];
       document.getElementById("villageSuggestions").innerHTML = villages
-        .map((v) => `<option value="${v.replace(/"/g, "&quot;")}">`)
+        .map((v) => `<option value="${escapeHtml(v)}">`)
         .join("");
     }
 
@@ -1183,9 +1319,9 @@
           (item) => `
         <div class="entry-item">
           <div>
-            <div class="entry-name">${item.name}</div>
-            <div class="entry-meta">${item.village}${item.relation ? " • " + item.relation : ""} • ${item.time}</div>
-            ${item.gift ? `<span class="entry-gift">${item.gift}</span>` : ""}
+            <div class="entry-name">${escapeHtml(item.name)}</div>
+            <div class="entry-meta">${escapeHtml(item.village)}${item.relation ? " • " + escapeHtml(item.relation) : ""} • ${escapeHtml(item.time)}</div>
+            ${item.gift ? `<span class="entry-gift">${escapeHtml(item.gift)}</span>` : ""}
           </div>
           <div class="entry-right">
             ${item.amount > 0 ? `<span class="money-badge">${formatINR(item.amount)}</span>` : ""}
@@ -1239,7 +1375,7 @@
           ([village, info]) => `
         <div class="village-row">
           <div>
-            <div class="v-name">${village}</div>
+            <div class="v-name">${escapeHtml(village)}</div>
             <div class="v-count">${info.count} लोग</div>
           </div>
           <div class="v-amt">${formatINR(info.cash)}</div>
@@ -1293,9 +1429,9 @@
             (item) => `
           <div class="entry-item" style="margin-bottom:10px;">
             <div>
-              <div class="entry-name">${item.name}</div>
-              <div class="entry-meta">${item.village} • हटाया: ${item.deletedAt}</div>
-              ${item.gift ? `<span class="entry-gift">${item.gift}</span>` : ""}
+              <div class="entry-name">${escapeHtml(item.name)}</div>
+              <div class="entry-meta">${escapeHtml(item.village)} • हटाया: ${escapeHtml(item.deletedAt)}</div>
+              ${item.gift ? `<span class="entry-gift">${escapeHtml(item.gift)}</span>` : ""}
             </div>
             <div class="entry-right">
               ${item.amount > 0 ? `<span class="money-badge">${formatINR(item.amount)}</span>` : ""}
@@ -1316,8 +1452,8 @@
           <div class="arch-reg-card">
             <div class="arch-reg-top">
               <div>
-                <div class="entry-name">${reg.name}</div>
-                <div class="entry-meta">${reg.count} लोग • सेव: ${reg.archivedAt}</div>
+                <div class="entry-name">${escapeHtml(reg.name)}</div>
+                <div class="entry-meta">${reg.count} लोग • सेव: ${escapeHtml(reg.archivedAt)}</div>
               </div>
               <span class="money-badge">${formatINR(reg.totalCash)}</span>
             </div>
@@ -1362,7 +1498,7 @@
       });
     };
 
-    // ================= EXPORT CSV, PRINT PDF & WHATSAPP =================
+    // ================= 1. ACTIVE CSV EXPORT (UNCHANGED) =================
     function generateCsv(dataArray, filename) {
       if (!dataArray.length) {
         showToast("डाउनलोड करने के लिए कोई एंट्री नहीं है।");
@@ -1395,26 +1531,293 @@
       if (reg) generateCsv(reg.entries, `${reg.name.replace(/\s+/g, "-")}.csv`);
     };
 
-    document.getElementById("printPdfBtn").addEventListener("click", () => {
+    // ================= 2. DIRECT PDF BUILDER (NO PRINTER NEEDED) =================
+    async function buildPdfBlob() {
       if (!entries.length) {
-        showToast("प्रिंट करने के लिए कोई एंट्री नहीं है।");
-        return;
+        showToast("PDF बनाने के लिए कोई एंट्री नहीं है।");
+        return null;
       }
-      renderEntries();
-      window.print();
+      if (typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") {
+        showToast("PDF लाइब्रेरी लोड होने के लिए इंटरनेट चाहिए।");
+        return null;
+      }
+
+      const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const totalGifts = entries.filter((e) => e.gift && e.gift.trim() !== "").length;
+      const sheet = document.getElementById("pdfExportSheet");
+
+      sheet.innerHTML = `
+        <div style="border-bottom:2px solid #1d4ed8; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:22px; font-weight:800; color:#0f172a;">डिजिटल न्योता रजिस्टर रिपोर्ट</div>
+            <div style="font-size:13px; color:#475569; margin-top:2px;">तिलक एवं शुभ विवाह समारोह</div>
+          </div>
+          <div style="font-size:12px; color:#475569; text-align:right;">
+            दिनांक: ${new Date().toLocaleDateString("hi-IN")}
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-bottom:18px;">
+          <div style="flex:1; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; text-align:center;">
+            <div style="font-size:12px; color:#64748b;">कुल अतिथि</div>
+            <div style="font-size:18px; font-weight:800; color:#0f172a;">${entries.length}</div>
+          </div>
+          <div style="flex:1; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px; text-align:center;">
+            <div style="font-size:12px; color:#065f46;">कुल नकद राशि</div>
+            <div style="font-size:18px; font-weight:800; color:#059669;">${formatINR(totalCash)}</div>
+          </div>
+          <div style="flex:1; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px; text-align:center;">
+            <div style="font-size:12px; color:#92400e;">कपड़े / उपहार</div>
+            <div style="font-size:18px; font-weight:800; color:#d97706;">${totalGifts}</div>
+          </div>
+        </div>
+
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead>
+            <tr style="background:#0f172a; color:#ffffff; text-align:left;">
+              <th style="padding:8px; border:1px solid #cbd5e1; width:36px;">क्र.</th>
+              <th style="padding:8px; border:1px solid #cbd5e1;">अतिथि का नाम</th>
+              <th style="padding:8px; border:1px solid #cbd5e1;">गाँव / शहर</th>
+              <th style="padding:8px; border:1px solid #cbd5e1;">रिश्ता</th>
+              <th style="padding:8px; border:1px solid #cbd5e1; text-align:right;">राशि (₹)</th>
+              <th style="padding:8px; border:1px solid #cbd5e1;">कपड़े / उपहार</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${entries
+              .map(
+                (item, idx) => `
+              <tr style="background:${idx % 2 === 0 ? "#ffffff" : "#f8fafc"};">
+                <td style="padding:7px 8px; border:1px solid #e2e8f0;">${idx + 1}</td>
+                <td style="padding:7px 8px; border:1px solid #e2e8f0; font-weight:700;">${escapeHtml(item.name)}</td>
+                <td style="padding:7px 8px; border:1px solid #e2e8f0;">${escapeHtml(item.village)}</td>
+                <td style="padding:7px 8px; border:1px solid #e2e8f0;">${escapeHtml(item.relation || "-")}</td>
+                <td style="padding:7px 8px; border:1px solid #e2e8f0; text-align:right; font-weight:700; color:#059669;">${item.amount > 0 ? formatINR(item.amount) : "-"}</td>
+                <td style="padding:7px 8px; border:1px solid #e2e8f0;">${escapeHtml(item.gift || "-")}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      `;
+
+      const canvas = await html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+      const imgData = canvas.toDataURL("image/jpeg", 0.95);
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "mm", "a4");
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const imgWidth = pageWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      sheet.innerHTML = "";
+      return pdf.output("blob");
+    }
+
+    document.getElementById("directPdfBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("directPdfBtn");
+      const titleEl = document.getElementById("pdfBtnTitle");
+      btn.disabled = true;
+      titleEl.textContent = "PDF बन रही है...";
+      try {
+        const blob = await buildPdfBlob();
+        if (blob) {
+          const filename = `Nyota-Report-${new Date().toISOString().slice(0, 10)}.pdf`;
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          a.click();
+          showToast("PDF रिपोर्ट सीधे फ़ोन में सेव हो गई!");
+        }
+      } catch {
+        showToast("PDF बनाने में समस्या आई, दोबारा प्रयास करें।");
+      } finally {
+        btn.disabled = false;
+        titleEl.textContent = "डायरेक्ट PDF सेव";
+      }
     });
 
-    document.getElementById("waShareBtn").addEventListener("click", () => {
-      const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      const totalGifts = entries.filter((e) => e.gift).length;
-      const text =
-        `*डिजिटल न्योता रजिस्टर - सारांश*\n` +
-        `कुल अतिथि: ${entries.length}\n` +
-        `कुल नकद राशि: ${formatINR(totalCash)}\n` +
-        `कपड़े/उपहार: ${totalGifts}\n` +
-        `दिनांक: ${new Date().toLocaleDateString("hi-IN")}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    // ================= 3. WHATSAPP DIRECT REPORT FILE SHARE =================
+    document.getElementById("waFileShareBtn").addEventListener("click", async () => {
+      if (!entries.length) {
+        showToast("शेयर करने के लिए कोई एंट्री नहीं है।");
+        return;
+      }
+      showToast("रिपोर्ट फ़ाइल तैयार हो रही है...");
+      try {
+        const blob = await buildPdfBlob();
+        if (!blob) return;
+        const filename = `Nyota-Report-${new Date().toISOString().slice(0, 10)}.pdf`;
+        const file = new File([blob], filename, { type: "application/pdf" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "डिजिटल न्योता रजिस्टर रिपोर्ट",
+            text: "न्योता / शगुन रजिस्टर की पूरी PDF रिपोर्ट"
+          });
+          showToast("रिपोर्ट फ़ाइल शेयर हो गई!");
+        } else {
+          // Fallback for desktop browsers that don't support native file sharing
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          a.click();
+          showToast("PDF डाउनलोड हो गई — अब WhatsApp पर अटैच कर भेज दें।");
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          showToast("शेयर करने में समस्या आई, कृपया PDF डाउनलोड करके भेजें।");
+        }
+      }
     });
+
+    // ================= 4. MASTER EXCEL (.XLSX) — ACTIVE + ALL ARCHIVE =================
+    function exportMasterExcel() {
+      const totalAll =
+        entries.length +
+        deletedEntries.length +
+        archivedRegisters.reduce((sum, r) => sum + (r.entries ? r.entries.length : 0), 0);
+
+      if (totalAll === 0) {
+        showToast("एक्सपोर्ट करने के लिए अभी कोई डेटा नहीं है।");
+        return;
+      }
+
+      const dateTag = new Date().toISOString().slice(0, 10);
+
+      // Offline fallback to Master CSV if SheetJS is unavailable
+      if (typeof XLSX === "undefined") {
+        const headers = ["श्रेणी / रजिस्टर", "नाम", "गाँव/शहर", "रिश्ता/नोट", "नकद राशि (₹)", "कपड़े/उपहार", "समय"];
+        const allRows = [];
+        entries.forEach((e) => allRows.push(["सक्रिय रजिस्टर", e.name, e.village, e.relation || "", e.amount || 0, e.gift || "", e.time || ""]));
+        archivedRegisters.forEach((reg) => {
+          (reg.entries || []).forEach((e) =>
+            allRows.push([`आर्काइव: ${reg.name}`, e.name, e.village, e.relation || "", e.amount || 0, e.gift || "", e.time || ""])
+          );
+        });
+        deletedEntries.forEach((e) => allRows.push(["हटाई गई एंट्री", e.name, e.village, e.relation || "", e.amount || 0, e.gift || "", e.deletedAt || e.time || ""]));
+
+        const csv =
+          "\uFEFF" +
+          [
+            headers.join(","),
+            ...allRows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+          ].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `Master-Nyota-Backup-${dateTag}.csv`;
+        a.click();
+        showToast("ऑफ़लाइन मास्टर CSV फ़ाइल डाउनलोड हो गई!");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      // Sheet 1: Summary
+      const activeCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const activeGifts = entries.filter((e) => e.gift).length;
+      const summaryRows = [
+        {
+          "रजिस्टर का नाम": "सक्रिय रजिस्टर (Active)",
+          "स्थिति": "मुख्य पेज",
+          "कुल लोग": entries.length,
+          "कुल नकद राशि (₹)": activeCash,
+          "कपड़े / उपहार": activeGifts
+        }
+      ];
+
+      archivedRegisters.forEach((reg) => {
+        const regGifts = (reg.entries || []).filter((e) => e.gift).length;
+        summaryRows.push({
+          "रजिस्टर का नाम": reg.name,
+          "स्थिति": `आर्काइव (${reg.archivedAt})`,
+          "कुल लोग": reg.count,
+          "कुल नकद राशि (₹)": reg.totalCash,
+          "कपड़े / उपहार": regGifts
+        });
+      });
+
+      summaryRows.push({
+        "रजिस्टर का नाम": "हटाई गई एंट्रीज़ (Deleted Archive)",
+        "स्थिति": "आर्काइव",
+        "कुल लोग": deletedEntries.length,
+        "कुल नकद राशि (₹)": deletedEntries.reduce((s, e) => s + (Number(e.amount) || 0), 0),
+        "कपड़े / उपहार": deletedEntries.filter((e) => e.gift).length
+      });
+
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), "Summary");
+
+      // Sheet 2: Active Register
+      const activeRows = entries.length
+        ? entries.map((e, i) => ({
+            "क्र.": i + 1,
+            "नाम": e.name,
+            "गाँव/शहर": e.village,
+            "रिश्ता/नोट": e.relation || "",
+            "नकद राशि (₹)": Number(e.amount) || 0,
+            "कपड़े/उपहार": e.gift || "",
+            "समय": e.time || ""
+          }))
+        : [{ "सूचना": "सक्रिय रजिस्टर में कोई एंट्री नहीं है" }];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(activeRows), "Active Register");
+
+      // Sheet 3: Archived Registers
+      const archRows = [];
+      archivedRegisters.forEach((reg) => {
+        (reg.entries || []).forEach((e, i) => {
+          archRows.push({
+            "रजिस्टर का नाम": reg.name,
+            "क्र.": i + 1,
+            "नाम": e.name,
+            "गाँव/शहर": e.village,
+            "रिश्ता/नोट": e.relation || "",
+            "नकद राशि (₹)": Number(e.amount) || 0,
+            "कपड़े/उपहार": e.gift || "",
+            "समय": e.time || ""
+          });
+        });
+      });
+      XLSX.utils.book_append_sheet(
+        wb,
+        XLSX.utils.json_to_sheet(archRows.length ? archRows : [{ "सूचना": "कोई आर्काइव्ड रजिस्टर नहीं है" }]),
+        "Archived Registers"
+      );
+
+      // Sheet 4: Deleted Entries
+      const delRows = deletedEntries.length
+        ? deletedEntries.map((e, i) => ({
+            "क्र.": i + 1,
+            "नाम": e.name,
+            "गाँव/शहर": e.village,
+            "रिश्ता/नोट": e.relation || "",
+            "नकद राशि (₹)": Number(e.amount) || 0,
+            "कपड़े/उपहार": e.gift || "",
+            "हटाने का समय": e.deletedAt || ""
+          }))
+        : [{ "सूचना": "कोई हटाई गई एंट्री नहीं है" }];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(delRows), "Deleted Entries");
+
+      XLSX.writeFile(wb, `Master-Nyota-Backup-${dateTag}.xlsx`);
+      showToast("मास्टर Excel (.xlsx) डाउनलोड हो गया!");
+    }
+
+    document.getElementById("masterExcelBtn").addEventListener("click", exportMasterExcel);
+    document.getElementById("archiveMasterExcelBtn").addEventListener("click", exportMasterExcel);
 
     // Init
     updateStats();

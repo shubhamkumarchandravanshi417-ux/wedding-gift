@@ -4,892 +4,564 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>न्योता बुक | डिजिटल शगुन रजिस्टर</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Charts, Direct PDF & Master Excel (.xlsx) Libraries -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-
   <style>
     :root {
-      --obsidian: #09090b;
-      --zinc-900: #18181b;
-      --zinc-800: #27272a;
-      --zinc-600: #52525b;
-      --zinc-500: #71717a;
-      --zinc-400: #a1a1aa;
-      --border: #e4e4e7;
-      --bg: #f4f4f5;
-      --surface: #ffffff;
-      --emerald: #059669;
-      --emerald-bg: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --radius: 16px;
+      --bg: #070709;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --amber: #f59e0b;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Noto Sans Devanagari', 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Sans Devanagari', 'DM Sans', system-ui, sans-serif;
       background: var(--bg);
-      color: var(--obsidian);
+      color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    body.in-book {
-      padding-bottom: 86px;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ================= LAUNCHER / AUTH SCREEN ================= */
+    body.in-book { padding-bottom: 96px; }
+    .kpi-val, .cash-pill, .amt-btn, .v-amt { font-variant-numeric: tabular-nums; }
+
+    @keyframes blurIn {
+      from { opacity: 0; filter: blur(6px); transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+
+    /* ================= LAUNCHER (MINIMAL MATTE BLACK) ================= */
     #launcherView {
       min-height: 100vh;
-      display: none;
+      display: flex;
       flex-direction: column;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.07), transparent 52%),
+        var(--bg);
     }
 
-    .launcher-hero {
-      background: var(--obsidian);
-      color: #ffffff;
-      padding: 36px 20px 48px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      text-align: center;
-    }
-
-    .launcher-hero-inner {
-      max-width: 460px;
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      max-width: 960px;
+      width: 100%;
       margin: 0 auto;
     }
 
-    .hero-badge {
+    .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #d4d4d8;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .launcher-hero h1 {
-      font-size: 1.8rem;
+      gap: 10px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      font-size: 1rem;
+      color: var(--text);
     }
 
-    .launcher-hero p {
-      font-size: 0.88rem;
-      color: var(--zinc-400);
-      line-height: 1.55;
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
     }
 
-    .launcher-body {
-      max-width: 460px;
-      width: 100%;
-      margin: -24px auto 20px;
-      padding: 0 14px;
+    .hero-wrap {
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 40px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 30%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(17, 17, 20, 0.9);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
     .auth-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f4f4f5;
-      padding: 5px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      background: #0a0a0c;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 18px;
     }
 
-    .auth-tab-btn {
-      padding: 10px 8px;
-      border: none;
+    .auth-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
       border-radius: 9px;
+      background: #27272a;
+      border: 1px solid var(--border-strong);
+      transition: transform 0.3s var(--spring);
+      z-index: 1;
+    }
+
+    .auth-tabs.signup-mode .auth-pill { transform: translateX(100%); }
+
+    .auth-tab-btn {
+      position: relative;
+      z-index: 2;
+      padding: 9px 6px;
+      border: none;
       background: transparent;
-      color: var(--zinc-600);
+      color: var(--muted);
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .auth-tab-btn.active {
-      background: var(--obsidian);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(9, 9, 11, 0.18);
+    .auth-tab-btn.active { color: #ffffff; }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .id-hint {
-      font-size: 0.72rem;
-      color: var(--zinc-500);
-      margin-top: 4px;
-      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0a0a0c;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input::placeholder { color: #52525b; }
+    .input:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      background: #ffffff;
+      color: #09090b;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), opacity 0.2s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.5; cursor: wait; }
+
+    .id-hint { font-size: 0.72rem; color: var(--dim); margin-top: 5px; font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif; }
+
+    .recent-wrap {
+      width: 100%;
+      max-width: 410px;
+      margin-top: 16px;
+      text-align: left;
     }
 
     .recent-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fafafa;
       margin-bottom: 8px;
       cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease;
+      transition: border-color 0.2s ease, transform 0.2s var(--spring);
     }
 
-    .recent-item:hover {
-      border-color: var(--obsidian);
-      background: #ffffff;
+    .recent-item:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .motion-footer {
+      text-align: center;
+      padding: 20px 16px 28px;
+      border-top: 1px solid var(--border);
     }
 
-    .recent-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--obsidian);
+    .footer-big {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 800;
+      background: linear-gradient(180deg, #fafafa 10%, #3f3f46 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
     }
 
-    .recent-id {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.74rem;
-      color: var(--zinc-500);
-      margin-top: 2px;
-    }
+    .footer-credit { font-size: 0.78rem; color: var(--dim); }
+    .footer-credit strong { color: var(--muted); }
 
-    /* ================= PIN LOCK SCREEN ================= */
+    /* ================= PIN LOCK VIEW ================= */
     #pinLockView {
       min-height: 100vh;
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: var(--obsidian);
+      background: var(--bg);
     }
 
     .pin-card {
       width: 100%;
-      max-width: 380px;
-      background: #ffffff;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px 22px;
+      padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
-    }
-
-    .pin-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: #f4f4f5;
-      color: var(--obsidian);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .pin-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--obsidian);
-      margin-bottom: 4px;
-    }
-
-    .pin-sub {
-      font-size: 0.84rem;
-      color: var(--zinc-500);
-      margin-bottom: 18px;
-      line-height: 1.5;
+      animation: blurIn 0.3s var(--spring);
     }
 
     .pin-input-big {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       text-align: center;
       letter-spacing: 0.45em;
       font-family: 'DM Sans', sans-serif;
       font-size: 1.4rem;
       font-weight: 700;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      background: #fafafa;
-      margin-bottom: 12px;
-    }
-
-    .pin-input-big:focus {
-      outline: none;
-      border-color: var(--obsidian);
-      background: #ffffff;
-    }
-
-    .pin-error {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--danger);
-      min-height: 20px;
+      background: #0a0a0c;
+      color: var(--text);
       margin-bottom: 10px;
     }
 
-    /* ================= TOP HEADER (BOOK VIEW) ================= */
-    #appView {
-      display: none;
-    }
+    .pin-error { font-size: 0.79rem; color: var(--danger); min-height: 18px; margin-bottom: 10px; }
+
+    /* ================= MAIN APP VIEW ================= */
+    #appView { display: none; }
 
     .topbar {
-      background: var(--obsidian);
-      color: #ffffff;
-      padding: 14px 16px 18px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
+      background: rgba(7, 7, 9, 0.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 10px 28px rgba(9, 9, 11, 0.16);
     }
 
-    .topbar-inner {
-      max-width: 540px;
-      margin: 0 auto;
-    }
+    .topbar-inner { max-width: 540px; margin: 0 auto; }
 
     .brand-row {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .brand-name {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-    }
+    .brand-name { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+    .brand-sub { font-size: 0.73rem; color: var(--muted); }
 
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--zinc-400);
-      margin-top: 2px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .top-actions { display: flex; gap: 6px; }
     .top-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #ffffff;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.16s ease;
-    }
-
-    .top-pill-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .top-pill-btn.share-accent {
-      background: #059669;
-      border-color: #10b981;
     }
 
     .sync-strip {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       font-size: 0.72rem;
-      color: var(--zinc-400);
-      margin-bottom: 10px;
-    }
-
-    .sync-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .dot-live {
+      display: inline-block;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #10b981;
+      background: var(--emerald);
+      margin-right: 6px;
     }
+    .dot-live.connecting { background: var(--amber); }
 
-    .dot-live.connecting {
-      background: #f59e0b;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi-card {
-      background: var(--zinc-900);
-      border: 1px solid var(--zinc-800);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 10px 6px;
       text-align: center;
     }
+    .kpi-label { font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; }
+    .kpi-val { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .kpi-val.money { color: #34d399; }
 
-    .kpi-label {
-      font-size: 0.7rem;
-      color: var(--zinc-400);
-      margin-bottom: 3px;
-    }
-
-    .kpi-val {
-      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .kpi-val.money {
-      color: #34d399;
-    }
-
-    /* ================= LAYOUT ================= */
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 14px 20px;
-    }
-
-    .panel {
-      display: none;
-      animation: fadeUp 0.2s ease;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .container { max-width: 540px; margin: 0 auto; padding: 16px 14px 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: blurIn 0.3s var(--spring); }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(9, 9, 11, 0.03);
     }
 
     .card-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
-      color: var(--obsidian);
+      color: var(--text);
       margin-bottom: 14px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
     }
 
-    .card-title span.sub-note {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--zinc-500);
-    }
-
-    /* ================= FORM ================= */
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--zinc-600);
-      margin-bottom: 6px;
-    }
-
-    .input {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--obsidian);
-      background: #fafafa;
-      transition: border-color 0.18s, background 0.18s;
-    }
-
-    .input:focus {
-      outline: none;
-      border-color: var(--obsidian);
-      background: #ffffff;
-    }
-
-    .amount-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .amt-btn {
       padding: 10px 4px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--obsidian);
-      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #0a0a0c;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.16s var(--spring);
     }
-
     .amt-btn.selected {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: #ffffff;
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
     }
 
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .chip {
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #fafafa;
-      color: var(--zinc-600);
+      background: #0a0a0c;
+      color: var(--muted);
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
-
-    .chip.selected {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: #ffffff;
-    }
-
-    .btn-save {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: var(--obsidian);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.14s ease, background 0.16s ease;
-    }
-
-    .btn-save:hover {
-      background: var(--zinc-800);
-    }
-
-    .btn-save:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .btn-save:active {
-      transform: scale(0.985);
-    }
-
-    /* ================= REGISTER LIST ================= */
-    .search-box {
-      margin-bottom: 12px;
-    }
-
-    .entry-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .chip.selected { background: #27272a; color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
 
     .entry-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 14px;
+      margin-bottom: 9px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
     }
-
-    .entry-name {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--obsidian);
-    }
-
-    .entry-meta {
-      font-size: 0.76rem;
-      color: var(--zinc-500);
-      margin-top: 3px;
-    }
-
+    .entry-name { font-size: 0.94rem; font-weight: 700; color: var(--text); }
+    .entry-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
     .gift-tag {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
+      margin-top: 5px;
+      font-size: 0.72rem;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
       padding: 2px 9px;
       border-radius: 999px;
     }
-
-    .entry-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
     .cash-pill {
-      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
-      font-size: 0.94rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--emerald);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-      padding: 3px 10px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .btn-xs {
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 8px;
-      cursor: pointer;
       border: 1px solid var(--border);
-      background: #fafafa;
-      color: var(--zinc-600);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
     }
+    .btn-xs.danger { color: #f87171; border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
+    .btn-xs.dark { background: #ffffff; color: #09090b; border-color: #ffffff; }
 
-    .btn-xs.danger {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
-    }
+    .empty-state { text-align: center; padding: 26px 14px; color: var(--dim); font-size: 0.85rem; }
 
-    .btn-xs.dark {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: #ffffff;
-    }
-
-    .btn-xs.green {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--zinc-500);
-      font-size: 0.88rem;
-    }
-
-    /* ================= CHARTS & VILLAGE SUMMARY ================= */
-    .chart-wrap {
-      position: relative;
-      height: 220px;
+    .backup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .tile-btn, .action-row-btn {
       width: 100%;
+      border: 1px solid var(--border);
+      background: #0a0a0c;
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 8px;
     }
+    .action-row-btn.danger-outline { color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .chart-wrap { position: relative; height: 210px; width: 100%; }
 
     .village-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       padding: 10px 0;
-      border-bottom: 1px solid #f4f4f5;
-      font-size: 0.88rem;
-    }
-
-    .village-row:last-child {
-      border-bottom: none;
-    }
-
-    .v-name {
-      font-weight: 700;
-      color: var(--obsidian);
-    }
-
-    .v-sub {
-      font-size: 0.74rem;
-      color: var(--zinc-500);
-    }
-
-    .v-amt {
-      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
-      font-weight: 700;
-      color: var(--emerald);
-    }
-
-    /* ================= BACKUP & SHARE ================= */
-    .backup-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .tile-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      transition: border-color 0.16s, transform 0.16s;
-    }
-
-    .tile-btn:hover {
-      border-color: var(--obsidian);
-      transform: translateY(-1px);
-    }
-
-    .tile-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .tile-ico {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f4f4f5;
-      color: var(--obsidian);
-    }
-
-    .tile-ico.emerald {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-    }
-
-    .tile-h {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--obsidian);
-    }
-
-    .tile-p {
-      font-size: 0.72rem;
-      color: var(--zinc-500);
-      margin-top: -4px;
-    }
-
-    .action-row-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--obsidian);
-      font-family: inherit;
+      border-bottom: 1px solid var(--border);
       font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: all 0.16s ease;
     }
+    .village-row:last-child { border-bottom: none; }
+    .v-amt { font-family: 'DM Sans', sans-serif; font-weight: 700; color: #34d399; }
 
-    .action-row-btn:last-child {
-      margin-bottom: 0;
-    }
-
-    .action-row-btn:hover {
-      border-color: var(--obsidian);
-    }
-
-    .action-row-btn.wa {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: #065f46;
-    }
-
-    .action-row-btn.master {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: #ffffff;
-    }
-
-    .action-row-btn.danger-outline {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
-    }
-
-    .row-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .row-sub {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 500;
-      opacity: 0.76;
-      margin-top: 1px;
-    }
-
-    .dashed-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px dashed #a1a1aa;
-      background: #fafafa;
-      color: var(--obsidian);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* ================= ARCHIVE ================= */
     .sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #e4e4e7;
+      gap: 4px;
+      background: #0a0a0c;
+      border: 1px solid var(--border);
       padding: 4px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-
     .sub-tab-btn {
-      padding: 9px 6px;
+      padding: 8px;
       border: none;
-      border-radius: 9px;
+      border-radius: 8px;
       background: transparent;
-      color: var(--zinc-600);
+      color: var(--muted);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
+    .sub-tab-btn.active { background: var(--surface-2); color: #ffffff; }
 
-    .sub-tab-btn.active {
-      background: #ffffff;
-      color: var(--obsidian);
-      box-shadow: 0 1px 4px rgba(9, 9, 11, 0.08);
-    }
-
-    .arch-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .arch-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .arch-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    /* ================= BOTTOM NAVIGATION ================= */
-    .bottom-nav {
+    /* Floating Glass Bottom Dock */
+    .bottom-nav-wrap {
       position: fixed;
-      bottom: 0;
+      bottom: 12px;
       left: 0;
       right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(17, 17, 20, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 10px;
-      z-index: 30;
+      padding: 5px;
+      gap: 4px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
-
     .nav-btn {
       border: none;
       background: transparent;
-      color: var(--zinc-500);
+      color: var(--muted);
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 600;
@@ -897,298 +569,202 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 4px 2px;
+      padding: 7px 4px;
+      border-radius: 14px;
       cursor: pointer;
       position: relative;
     }
-
-    .nav-btn.active {
-      color: var(--obsidian);
-      font-weight: 700;
-    }
-
+    .nav-btn.active { background: #ffffff; color: #09090b; font-weight: 700; }
     .nav-badge {
       position: absolute;
-      top: 0;
+      top: 2px;
       right: calc(50% - 22px);
-      background: var(--obsidian);
+      background: var(--emerald);
       color: #ffffff;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
-      min-width: 18px;
     }
 
-    /* ================= MODAL ================= */
+    /* Modals & Toast */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 9, 11, 0.6);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
       z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 390px;
-      background: #ffffff;
-      border-radius: 18px;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 24px 48px rgba(9, 9, 11, 0.28);
-      animation: fadeUp 0.18s ease;
     }
-
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--obsidian);
-      margin-bottom: 6px;
-    }
-
-    .modal-desc {
-      font-size: 0.85rem;
-      color: var(--zinc-600);
-      line-height: 1.55;
-      margin-bottom: 14px;
-    }
-
+    .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .modal-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
     .share-link-box {
-      background: #f4f4f5;
+      background: #0a0a0c;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.78rem;
-      color: var(--obsidian);
+      font-size: 0.76rem;
       word-break: break-all;
       margin-bottom: 12px;
     }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
     .m-btn {
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      cursor: pointer;
       border: 1px solid var(--border);
-      background: #fafafa;
-      color: var(--zinc-600);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
     }
+    .m-btn.dark { background: #ffffff; color: #09090b; border-color: #ffffff; }
+    .m-btn.danger { background: var(--danger); color: #ffffff; border-color: var(--danger); }
 
-    .m-btn.dark {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: #ffffff;
-    }
-
-    .m-btn.emerald {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #ffffff;
-    }
-
-    .m-btn.danger {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #ffffff;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
-      bottom: 84px;
+      bottom: 88px;
       left: 50%;
-      transform: translateX(-50%) translateY(36px);
-      background: var(--obsidian);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.24s ease;
-      z-index: 120;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* Creator Credit Footer */
-    .creator-credit {
-      text-align: center;
-      padding: 14px 10px 20px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--zinc-500);
-      letter-spacing: 0.01em;
-    }
-
-    .creator-credit strong {
-      color: var(--obsidian);
-      font-weight: 700;
-    }
-
-    /* Off-screen Clean Hindi PDF Sheet */
-    #pdfExportSheet {
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 794px;
+      transform: translateX(-50%) translateY(30px);
       background: #ffffff;
       color: #09090b;
-      padding: 32px;
-      font-family: 'Noto Sans Devanagari', sans-serif;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--spring);
+      z-index: 120;
+      white-space: nowrap;
     }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    #pdfExportSheet { position: fixed; left: -9999px; top: 0; width: 794px; background: #fff; color: #09090b; padding: 32px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= LAUNCHER / CUSTOM ID AUTH SCREEN ================= -->
+  <!-- ================= LAUNCHER ================= -->
   <div id="launcherView">
-    <div class="launcher-hero">
-      <div class="launcher-hero-inner">
-        <div class="hero-badge"><span class="dot-live"></span> लाइव सिंक • PIN सुरक्षित</div>
-        <h1>न्योता बुक</h1>
-        <p>हर शादी या कार्यक्रम के लिए अपनी अलग छोटी Custom ID और PIN बनाएँ। लिंक शेयर कर परिवार के साथ लाइव एंट्री करें।</p>
+    <nav class="top-nav">
+      <div class="brand-mark">
+        <span class="brand-icon">N</span>
+        <span>न्योता बुक</span>
       </div>
-    </div>
+    </nav>
 
-    <div class="launcher-body">
-      <div class="card">
-        <div class="auth-tabs">
+    <main class="hero-wrap">
+      <h1 class="hero-title">न्योता बुक</h1>
+      <p class="hero-sub">हर कार्यक्रम के लिए अपनी अलग Custom ID और PIN बनाएँ। सुरक्षित लाइव सिंक के साथ शगुन रजिस्टर।</p>
+
+      <div class="auth-card">
+        <div class="auth-tabs" id="authTabsWrap">
+          <div class="auth-pill" aria-hidden="true"></div>
           <button type="button" class="auth-tab-btn active" data-auth="login">लॉगिन करें</button>
           <button type="button" class="auth-tab-btn" data-auth="signup">नई बुक बनाएँ</button>
         </div>
 
-        <!-- LOGIN PANEL -->
         <form id="loginBookForm">
           <div class="field">
-            <label for="loginBookId">आपकी Custom ID या बुक लिंक *</label>
-            <input type="text" id="loginBookId" class="input" placeholder="जैसे:kumar27 या लिंक पेस्ट करें" required autocomplete="off" />
+            <label for="loginBookId">Custom ID या लिंक *</label>
+            <input type="text" id="loginBookId" class="input" placeholder="उदा.: xyz123" required autocomplete="off" />
           </div>
           <div class="field">
             <label for="loginBookPin">4-अंक का PIN *</label>
             <input type="password" id="loginBookPin" class="input" placeholder="••••" maxlength="4" inputmode="numeric" required autocomplete="off" />
           </div>
-          <button type="submit" class="btn-save" id="loginBookBtn">बुक खोलें</button>
+          <button type="submit" class="btn-primary" id="loginBookBtn">बुक खोलें</button>
         </form>
 
-        <!-- SIGN UP / CREATE PANEL -->
         <form id="createBookForm" style="display:none;">
           <div class="field">
-            <label for="newBookTitle">कार्यक्रम * </label>
-            <input type="text" id="newBookTitle" class="input" placeholder="......................." required autocomplete="off" />
+            <label for="newBookTitle">कार्यक्रम का नाम *</label>
+            <input type="text" id="newBookTitle" class="input" placeholder="उदा.: ABC परिवार कार्यक्रम" required autocomplete="off" />
           </div>
           <div class="field">
-            <label for="newBookSub">स्थान</label>
-            <input type="text" id="newBookSub" class="input" placeholder="........................" autocomplete="off" />
+            <label for="newBookSub">स्थान (वैकल्पिक)</label>
+            <input type="text" id="newBookSub" class="input" placeholder="उदा.: शहर XYZ • 2027" autocomplete="off" />
           </div>
           <div class="field">
-            <label for="newBookCustomId">अपनी ID बनाये *</label>
-            <input type="text" id="newBookCustomId" class="input" placeholder="जैसे:kumar27 (सिर्फ़ a-z, 0-9, -)" required autocomplete="off" style="font-family:'DM Sans',sans-serif;" />
-            <div class="id-hint">लिंक बनेगा <strong>?book=</strong><span id="idPreview">your-id</span></div>
+            <label for="newBookCustomId">अपनी Custom ID चुनें *</label>
+            <input type="text" id="newBookCustomId" class="input" placeholder="उदा.: abc27 (a-z, 0-9, -)" required autocomplete="off" style="font-family:'DM Sans',sans-serif;" />
+            <div class="id-hint">लिंक बनेगा: <strong>?book=</strong><span id="idPreview">your-id</span></div>
           </div>
           <div class="field">
-            <label for="newBookPin">4-अंक का सुरक्षा PIN सेट करें *</label>
-            <input type="password" id="newBookPin" class="input" placeholder="केवल 4 अंक" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
+            <label for="newBookPin">4-अंक का सुरक्षा PIN *</label>
+            <input type="password" id="newBookPin" class="input" placeholder="••••" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required autocomplete="off" />
           </div>
-          <button type="submit" class="btn-save" id="createBookBtn">नई बुक बनाएँ और लिंक पाएँ</button>
+          <button type="submit" class="btn-primary" id="createBookBtn">नई बुक बनाएँ</button>
         </form>
       </div>
 
-      <div class="card" id="recentBooksCard" style="display:none;">
-        <div class="card-title">
-          आपकी हाल की बुक्स
-          <span class="sub-note">सिर्फ़ इसी डिवाइस पर</span>
-        </div>
+      <div class="recent-wrap" id="recentBooksCard" style="display:none;">
+        <div style="font-size:0.75rem; color:var(--dim); margin-bottom:8px;">हाल की बुक्स</div>
         <div id="recentBooksList"></div>
       </div>
-    </div>
+    </main>
+
+    <footer class="motion-footer">
+      <div class="footer-credit">Created by <strong>Shubham</strong></div>
+    </footer>
   </div>
 
-  <!-- ================= PIN LOCK VIEW ================= -->
+  <!-- ================= PIN LOCK ================= -->
   <div id="pinLockView">
     <div class="pin-card">
-      <div class="pin-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        </svg>
-      </div>
-      <div class="pin-title" id="pinBookTitle">न्योता बुक लॉक है</div>
-      <div class="pin-sub">इस रजिस्टर को खोलने के लिए 4-अंक का PIN दर्ज करें।</div>
+      <div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;" id="pinBookTitle">न्योता बुक लॉक है</div>
+      <div style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">खोलने के लिए 4-अंक का PIN दर्ज करें।</div>
       <form id="pinUnlockForm">
         <input type="password" id="pinUnlockInput" class="pin-input-big" placeholder="••••" maxlength="4" inputmode="numeric" required autocomplete="off" />
         <div class="pin-error" id="pinErrorMsg"></div>
-        <button type="submit" class="btn-save">अनलॉक करें</button>
+        <button type="submit" class="btn-primary">अनलॉक करें</button>
       </form>
-      <button type="button" class="m-btn" id="pinBackBtn" style="width:100%; margin-top:10px;">वापस होम पर जाएँ</button>
+      <button type="button" class="m-btn" id="pinBackBtn" style="width:100%; margin-top:10px;">वापस जाएँ</button>
     </div>
   </div>
 
-  <!-- ================= MAIN BOOK APP VIEW ================= -->
+  <!-- ================= MAIN BOOK APP ================= -->
   <div id="appView">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand-row">
           <div>
             <div class="brand-name" id="bookTitleDisplay">न्योता बुक</div>
-            <div class="brand-sub" id="bookSubDisplay">तिलक एवं विवाह शगुन रजिस्टर</div>
+            <div class="brand-sub" id="bookSubDisplay">डिजिटल शगुन रजिस्टर</div>
           </div>
           <div class="top-actions">
-            <button type="button" class="top-pill-btn share-accent" id="openShareModalBtn">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-              </svg>
-              शेयर
-            </button>
-            <button type="button" class="top-pill-btn" id="lockBookBtn" title="लॉक करें" style="display:none;">🔒</button>
+            <button type="button" class="top-pill-btn" id="openShareModalBtn">शेयर</button>
+            <button type="button" class="top-pill-btn" id="lockBookBtn" style="display:none;">लॉक</button>
             <button type="button" class="top-pill-btn" id="switchBookBtn">बदलें</button>
           </div>
         </div>
-
         <div class="sync-strip">
-          <span class="sync-status">
-            <span class="dot-live connecting" id="syncDot"></span>
-            <span id="syncText">क्लाउड से जुड़ रहा है...</span>
-          </span>
+          <span><span class="dot-live connecting" id="syncDot"></span><span id="syncText">जुड़ रहा है...</span></span>
           <span id="bookIdTag" style="font-family:'DM Sans',sans-serif;"></span>
         </div>
-
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">कुल अतिथि</div>
             <div class="kpi-val" id="statCount">0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">कुल नकद राशि</div>
+            <div class="kpi-label">कुल राशि</div>
             <div class="kpi-val money" id="statCash">₹0</div>
           </div>
           <div class="kpi-card">
@@ -1200,45 +776,39 @@
     </header>
 
     <main class="container">
-
-      <!-- ================= TAB 1: ENTRY ================= -->
+      <!-- TAB 1: ENTRY -->
       <section class="panel active" id="tab-entry">
         <div class="card">
-          <div class="card-title">नई न्योता एंट्री</div>
-
+          <div class="card-title">नई एंट्री</div>
           <form id="entryForm">
             <div class="field">
               <label for="guestName">अतिथि का नाम *</label>
-              <input type="text" id="guestName" class="input" placeholder="जैसे: श्री राजेश कुमार" required autocomplete="off" />
+              <input type="text" id="guestName" class="input" placeholder="उदा.: XYZ" required autocomplete="off" />
             </div>
-
             <div class="field">
               <label for="guestVillage">गाँव / शहर *</label>
-              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="गाँव या शहर का नाम लिखें" required autocomplete="off" />
+              <input type="text" id="guestVillage" class="input" list="villageSuggestions" placeholder="उदा.: ABC" required autocomplete="off" />
               <datalist id="villageSuggestions"></datalist>
             </div>
-
             <div class="field">
-              <label for="guestRelation">रिश्ता(वैकल्पिक)</label>
-              <input type="text" id="guestRelation" class="input" placeholder="मामा जी / मित्र / पड़ोसी" autocomplete="off" />
+              <label for="guestRelation">रिश्ता (वैकल्पिक)</label>
+              <input type="text" id="guestRelation" class="input" placeholder="उदा.: मित्र / रिश्तेदार" autocomplete="off" />
             </div>
-
             <div class="field">
-              <label>नकद राशि चुनें (₹)</label>
+              <label>नकद राशि (₹)</label>
               <div class="amount-grid">
                 <button type="button" class="amt-btn" data-amt="51">₹51</button>
                 <button type="button" class="amt-btn" data-amt="101">₹101</button>
-                <button type="button" class="amt-btn" data-amt="151">₹151</button>
                 <button type="button" class="amt-btn" data-amt="201">₹201</button>
                 <button type="button" class="amt-btn" data-amt="251">₹251</button>
                 <button type="button" class="amt-btn" data-amt="501">₹501</button>
                 <button type="button" class="amt-btn" data-amt="1001">₹1001</button>
                 <button type="button" class="amt-btn" data-amt="1100">₹1100</button>
                 <button type="button" class="amt-btn" data-amt="2100">₹2100</button>
+                <button type="button" class="amt-btn" data-amt="5100">₹5100</button>
               </div>
-              <input type="number" id="customAmount" class="input" placeholder="कम या ज़्यादा राशि यहाँ लिखें (जैसे: 21, 5100)" min="0" inputmode="numeric" />
+              <input type="number" id="customAmount" class="input" placeholder="अन्य राशि लिखें" min="0" inputmode="numeric" />
             </div>
-
             <div class="field">
               <label>उपहार</label>
               <div class="chip-wrap">
@@ -1246,259 +816,121 @@
                 <button type="button" class="chip" data-gift="साड़ी">साड़ी</button>
                 <button type="button" class="chip" data-gift="बर्तन सेट">बर्तन सेट</button>
               </div>
-              <input type="text" id="customGift" class="input" placeholder="अन्य उपहार लिखें (यदि हो)" autocomplete="off" />
+              <input type="text" id="customGift" class="input" placeholder="अन्य उपहार (यदि हो)" autocomplete="off" />
             </div>
-
-            <button type="submit" class="btn-save" id="saveEntryBtn">एंट्री सेव करें</button>
+            <button type="submit" class="btn-primary" id="saveEntryBtn">एंट्री सेव करें</button>
           </form>
         </div>
       </section>
 
-      <!-- ================= TAB 2: REGISTER ================= -->
+      <!-- TAB 2: REGISTER -->
       <section class="panel" id="tab-register">
-        <div class="search-box">
-          <input type="search" id="searchInput" class="input" placeholder="नाम, गाँव, रिश्ता या उपहार खोजें..." />
+        <div class="field">
+          <input type="search" id="searchInput" class="input" placeholder="नाम, गाँव या उपहार खोजें..." />
         </div>
-        <div class="entry-list" id="entryList"></div>
+        <div id="entryList"></div>
       </section>
 
-      <!-- ================= TAB 3: HISAAB (CHARTS + BACKUP) ================= -->
+      <!-- TAB 3: REPORT -->
       <section class="panel" id="tab-report">
         <div class="card">
-          <div class="card-title">
-            बैकअप और शेयर
-            <span class="sub-note">Print</span>
-          </div>
-
+          <div class="card-title">बैकअप और एक्सपोर्ट</div>
           <div class="backup-grid">
-            <button type="button" class="tile-btn" id="exportCsvBtn">
-              <div class="tile-ico emerald">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                  <line x1="8" y1="13" x2="16" y2="13"/>
-                  <line x1="8" y1="17" x2="16" y2="17"/>
-                </svg>
-              </div>
-              <div class="tile-h">Excel (CSV)</div>
-              <div class="tile-p">मौजूदा शीट डाउनलोड</div>
-            </button>
-
-            <button type="button" class="tile-btn" id="directPdfBtn">
-              <div class="tile-ico">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-              </div>
-              <div class="tile-h" id="pdfBtnTitle">डायरेक्ट PDF सेव</div>
-              <div class="tile-p">फ़ोन में सेव</div>
-            </button>
+            <button type="button" class="tile-btn" id="exportCsvBtn">Excel (CSV)</button>
+            <button type="button" class="tile-btn" id="directPdfBtn">PDF सेव करें</button>
           </div>
-
-          <button type="button" class="action-row-btn wa" id="waFileShareBtn">
-            <span class="row-left">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-              </svg>
-              <span>
-                WhatsApp पर रिपोर्ट फ़ाइल भेजें
-                <span class="row-sub">असली PDF रिपोर्ट फ़ाइल सीधे शेयर करें</span>
-              </span>
-            </span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
-
-          <button type="button" class="action-row-btn master" id="masterExcelBtn">
-            <span class="row-left">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                <line x1="12" y1="22.08" x2="12" y2="12"/>
-              </svg>
-              <span>
-                मास्टर Excel (.xlsx) डाउनलोड करें
-                <span class="row-sub">सक्रिय + सभी आर्काइव डेटा (4 शीट एक साथ)</span>
-              </span>
-            </span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
+          <button type="button" class="action-row-btn" id="waFileShareBtn">WhatsApp पर रिपोर्ट भेजें</button>
+          <button type="button" class="action-row-btn" id="masterExcelBtn">मास्टर Excel (.xlsx) डाउनलोड</button>
         </div>
 
-        <!-- Bar Graph -->
         <div class="card">
-          <div class="card-title">गाँव / शहर के अनुसार न्योता (ग्राफ़)</div>
-          <div id="barEmpty" class="empty-state" style="padding:18px;">एंट्री जुड़ते ही ग्राफ़ यहाँ दिखाई देगा।</div>
-          <div class="chart-wrap" id="barWrap" style="display:none;">
-            <canvas id="villageBarChart"></canvas>
-          </div>
+          <div class="card-title">गाँव / शहर के अनुसार ग्राफ़</div>
+          <div id="barEmpty" class="empty-state">एंट्री जुड़ते ही ग्राफ़ दिखेगा।</div>
+          <div class="chart-wrap" id="barWrap" style="display:none;"><canvas id="villageBarChart"></canvas></div>
         </div>
 
-        <!-- Pie / Donut Chart -->
         <div class="card">
-          <div class="card-title">शगुन राशि का बंटवारा (पाई चार्ट)</div>
-          <div id="pieEmpty" class="empty-state" style="padding:18px;">नकद एंट्री जुड़ते ही चार्ट यहाँ दिखाई देगा।</div>
-          <div class="chart-wrap" id="pieWrap" style="display:none;">
-            <canvas id="amountPieChart"></canvas>
-          </div>
+          <div class="card-title">राशि का बंटवारा</div>
+          <div id="pieEmpty" class="empty-state">नकद एंट्री जुड़ते ही चार्ट दिखेगा।</div>
+          <div class="chart-wrap" id="pieWrap" style="display:none;"><canvas id="amountPieChart"></canvas></div>
         </div>
 
-        <!-- Village Summary List -->
         <div class="card">
           <div class="card-title">गाँव-वार कुल हिसाब</div>
           <div id="villageSummary"></div>
         </div>
 
-        <!-- Start New Register -->
         <div class="card">
           <div class="card-title">नया रजिस्टर शुरू करें</div>
-          <p style="font-size:0.82rem; color:var(--zinc-500); margin-bottom:12px; line-height:1.5;">
-            मौजूदा पूरा रजिस्टर सुरक्षित रूप से <strong>आर्काइव</strong> में चला जाएगा और मुख्य पेज नए कार्यक्रम के लिए खाली हो जाएगा।
-          </p>
-          <button type="button" class="dashed-btn" id="startNewRegBtn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>
-            </svg>
-            मौजूदा आर्काइव कर नया शुरू करें
-          </button>
+          <button type="button" class="action-row-btn" id="startNewRegBtn">मौजूदा आर्काइव कर नया शुरू करें</button>
         </div>
       </section>
 
-      <!-- ================= TAB 4: ARCHIVE ================= -->
+      <!-- TAB 4: ARCHIVE -->
       <section class="panel" id="tab-archive">
-        <div class="card" style="padding:12px;">
-          <button type="button" class="action-row-btn master" id="archiveMasterExcelBtn">
-            <span class="row-left">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span>
-                सभी डेटा का मास्टर Excel (.xlsx)
-                <span class="row-sub">सक्रिय + आर्काइव्ड रजिस्टर्स + हटाई गई एंट्रीज़</span>
-              </span>
-            </span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
-
-          <button type="button" class="action-row-btn danger-outline" id="clearAllArchiveBtn">
-            <span class="row-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                <path d="M10 11v6"/><path d="M14 11v6"/>
-              </svg>
-              <span>
-                सारा आर्काइव हमेशा के लिए खाली करें
-                <span class="row-sub">सभी हटाई गई एंट्रीज़ व पुराने रजिस्टर स्थायी रूप से मिटाएँ</span>
-              </span>
-            </span>
-          </button>
+        <div class="card">
+          <button type="button" class="action-row-btn" id="archiveMasterExcelBtn">सभी डेटा का मास्टर Excel (.xlsx)</button>
+          <button type="button" class="action-row-btn danger-outline" id="clearAllArchiveBtn">सारा आर्काइव खाली करें</button>
         </div>
-
         <div class="sub-tabs">
           <button type="button" class="sub-tab-btn active" data-sub="deleted">हटाई गई एंट्रीज़</button>
           <button type="button" class="sub-tab-btn" data-sub="registers">आर्काइव्ड रजिस्टर्स</button>
         </div>
-
         <div id="archiveDeletedList"></div>
         <div id="archiveRegistersList" style="display:none;"></div>
       </section>
-
     </main>
 
-    <!-- ================= BOTTOM 4-TAB BAR ================= -->
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" data-tab="entry">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
-        </svg>
-        एंट्री
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="register">
-        <span class="nav-badge" id="navCountBadge">0</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
-        रजिस्टर
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="report">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-        </svg>
-        हिसाब
-      </button>
-
-      <button type="button" class="nav-btn" data-tab="archive">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>
-        </svg>
-        आर्काइव
-      </button>
-    </nav>
+    <!-- Bottom Dock -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav">
+        <button type="button" class="nav-btn active" data-tab="entry">एंट्री</button>
+        <button type="button" class="nav-btn" data-tab="register"><span class="nav-badge" id="navCountBadge">0</span>रजिस्टर</button>
+        <button type="button" class="nav-btn" data-tab="report">हिसाब</button>
+        <button type="button" class="nav-btn" data-tab="archive">आर्काइव</button>
+      </nav>
+    </div>
   </div>
 
-  <!-- ================= CONFIRMATION MODAL ================= -->
+  <!-- Confirmation Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-box">
       <div class="modal-title" id="modalTitle">पुष्टि करें</div>
       <div class="modal-desc" id="modalDesc"></div>
-      <div id="modalInputWrap" style="display:none;">
-        <input type="text" id="modalInput" class="input" placeholder="रजिस्टर का नाम लिखें" />
+      <div id="modalInputWrap" style="display:none; margin-bottom:12px;">
+        <input type="text" id="modalInput" class="input" placeholder="रजिस्टर का नाम" />
       </div>
       <div class="modal-actions">
         <button type="button" class="m-btn" id="modalCancel">रद्द करें</button>
-        <button type="button" class="m-btn danger" id="modalConfirm">हाँ, आगे बढ़ें</button>
+        <button type="button" class="m-btn danger" id="modalConfirm">हाँ</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= SHARE LINK MODAL ================= -->
+  <!-- Share Modal -->
   <div class="modal-backdrop" id="shareBackdrop">
     <div class="modal-box">
-      <div class="modal-title">इस बुक का लाइव लिंक शेयर करें</div>
-      <div class="modal-desc">यह लिंक जिसे भी भेजेंगे, वह 4-अंक का PIN डालकर इस न्योता बुक में लाइव एंट्री जोड़ और देख सकेगा। (PIN सिर्फ़ भरोसेमंद लोगों को ही बताएँ।)</div>
+      <div class="modal-title">लाइव लिंक शेयर करें</div>
+      <div class="modal-desc">इस लिंक और PIN से परिवार के लोग लाइव एंट्री देख व जोड़ सकते हैं।</div>
       <div class="share-link-box" id="shareUrlBox"></div>
       <div class="modal-actions">
         <button type="button" class="m-btn" id="closeShareModal">बंद करें</button>
-        <button type="button" class="m-btn dark" id="copyLinkBtn">लिंक कॉपी करें</button>
-        <button type="button" class="m-btn emerald" id="shareWaLinkBtn">WhatsApp शेयर</button>
+        <button type="button" class="m-btn dark" id="copyLinkBtn">लिंक कॉपी</button>
+        <button type="button" class="m-btn" id="shareWaLinkBtn">WhatsApp</button>
       </div>
     </div>
   </div>
 
-  <!-- Off-screen PDF Sheet -->
   <div id="pdfExportSheet"></div>
   <div class="toast" id="toast"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getFirestore,
-      initializeFirestore,
-      persistentLocalCache,
-      persistentMultipleTabManager,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      onSnapshot,
-      arrayUnion,
-      runTransaction
+      getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+      doc, getDoc, setDoc, updateDoc, onSnapshot, arrayUnion, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // ================= FIREBASE CONFIG =================
     const firebaseConfig = {
       apiKey: "AIzaSyAfyQIpA2zcwQ1FFSWPGHTQTTZ-4ivLNBs",
       authDomain: "nyota-book.firebaseapp.com",
@@ -1512,153 +944,85 @@
     const app = initializeApp(firebaseConfig);
     let db;
     try {
-      db = initializeFirestore(app, {
-        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-      });
+      db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
     } catch {
       db = getFirestore(app);
     }
 
-    // ================= STATE =================
-    const RECENT_BOOKS_KEY = "nyota_recent_books_v1";
-    let currentBookId = null;
-    let currentBookPin = null;
-    let bookTitle = "न्योता बुक";
-    let bookSubtitle = "तिलक एवं शुभ विवाह शगुन रजिस्टर";
-    let entries = [];
-    let deletedEntries = [];
-    let archivedRegisters = [];
+    const RECENT_KEY = "nyota_recent_books_v1";
+    let currentBookId = null, currentBookPin = null;
+    let bookTitle = "न्योता बुक", bookSubtitle = "डिजिटल शगुन रजिस्टर";
+    let entries = [], deletedEntries = [], archivedRegisters = [];
     let unsubscribeBook = null;
+    let selectedQuickAmt = 0, selectedGifts = new Set();
+    let barChartInstance = null, pieChartInstance = null;
 
-    let selectedQuickAmt = 0;
-    let selectedGifts = new Set();
-    let barChartInstance = null;
-    let pieChartInstance = null;
-
-    // ================= HELPERS =================
-    function showToast(msg) {
-      const t = document.getElementById("toast");
+    const $ = (id) => document.getElementById(id);
+    const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+    const showToast = (msg) => {
+      const t = $("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
-
-    function formatINR(num) {
-      return "₹" + Number(num || 0).toLocaleString("en-IN");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function sanitizeCustomId(raw) {
-      return String(raw || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-_]/g, "")
-        .replace(/-+/g, "-")
-        .replace(/^[-_]+|[-_]+$/g, "");
-    }
-
-    function getBookShareUrl(id) {
-      const url = new URL(window.location.href);
-      url.search = "?book=" + encodeURIComponent(id);
-      return url.toString();
-    }
-
-    function saveRecentBook(id, title) {
-      let list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
-      list = list.filter((b) => b.id !== id);
-      list.unshift({ id, title, openedAt: Date.now() });
-      list = list.slice(0, 8);
-      localStorage.setItem(RECENT_BOOKS_KEY, JSON.stringify(list));
-    }
-
-    window.removeRecentBook = function (e, id) {
-      e.stopPropagation();
-      let list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
-      list = list.filter((b) => b.id !== id);
-      localStorage.setItem(RECENT_BOOKS_KEY, JSON.stringify(list));
-      renderRecentBooks();
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2500);
     };
+    const formatINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+    const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const sanitizeId = (r) => String(r || "").trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-_]/g, "").replace(/-+/g, "-").replace(/^[-_]+|[-_]+$/g, "");
+    const getShareUrl = (id) => { const u = new URL(location.href); u.search = "?book=" + encodeURIComponent(id); return u.toString(); };
 
-    function renderRecentBooks() {
-      const list = JSON.parse(localStorage.getItem(RECENT_BOOKS_KEY) || "[]");
-      const card = document.getElementById("recentBooksCard");
-      const container = document.getElementById("recentBooksList");
-      if (!list.length) {
-        card.style.display = "none";
-        return;
-      }
-      card.style.display = "block";
-      container.innerHTML = list
-        .map(
-          (b) => `
-        <div class="recent-item" onclick="window.openBookById('${escapeHtml(b.id)}')">
-          <div>
-            <div class="recent-title">${escapeHtml(b.title)}</div>
-            <div class="recent-id">ID: ${escapeHtml(b.id)}</div>
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span class="btn-xs dark">खोलें</span>
-            <button type="button" class="btn-xs" title="लिस्ट से हटाएँ" onclick="window.removeRecentBook(event, '${escapeHtml(b.id)}')">×</button>
-          </div>
-        </div>`
-        )
-        .join("");
+    function saveRecent(id, title) {
+      let list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter((b) => b.id !== id);
+      list.unshift({ id, title });
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
     }
 
-    // ================= AUTH TABS (LOGIN / SIGN UP) =================
+    function renderRecent() {
+      const list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      $("recentBooksCard").style.display = list.length ? "block" : "none";
+      $("recentBooksList").innerHTML = list.map((b) => `
+        <div class="recent-item" onclick="window.openBookById('${esc(b.id)}')">
+          <div>
+            <div style="font-size:0.88rem; font-weight:700;">${esc(b.title)}</div>
+            <div style="font-size:0.72rem; color:var(--dim); font-family:'DM Sans',sans-serif;">ID: ${esc(b.id)}</div>
+          </div>
+          <span class="btn-xs dark">खोलें</span>
+        </div>`).join("");
+    }
+
+    // Auth Tabs
     document.querySelectorAll(".auth-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".auth-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        const mode = btn.dataset.auth;
-        document.getElementById("loginBookForm").style.display = mode === "login" ? "block" : "none";
-        document.getElementById("createBookForm").style.display = mode === "signup" ? "block" : "none";
+        const isSignup = btn.dataset.auth === "signup";
+        $("authTabsWrap").classList.toggle("signup-mode", isSignup);
+        $("loginBookForm").style.display = isSignup ? "none" : "block";
+        $("createBookForm").style.display = isSignup ? "block" : "none";
       });
     });
 
-    const customIdInput = document.getElementById("newBookCustomId");
-    const idPreview = document.getElementById("idPreview");
-    customIdInput.addEventListener("input", () => {
-      const clean = sanitizeCustomId(customIdInput.value);
-      idPreview.textContent = clean || "your-id";
-    });
+    on("newBookCustomId", "input", (e) => { $("idPreview").textContent = sanitizeId(e.target.value) || "your-id"; });
 
-    // ================= ROUTING (LAUNCHER VS PIN LOCK VS BOOK) =================
-    window.openBookById = function (id) {
-      const cleanId = id.trim().toLowerCase();
-      if (!cleanId) return;
-      const url = new URL(window.location.href);
-      url.searchParams.set("book", cleanId);
-      window.history.pushState({}, "", url);
+    window.openBookById = (id) => {
+      const u = new URL(location.href);
+      u.searchParams.set("book", id.trim().toLowerCase());
+      history.pushState({}, "", u);
       bootFromUrl();
     };
 
-    function goToLauncher() {
-      if (unsubscribeBook) {
-        unsubscribeBook();
-        unsubscribeBook = null;
-      }
-      currentBookId = null;
-      currentBookPin = null;
-      const url = new URL(window.location.href);
-      url.searchParams.delete("book");
-      url.searchParams.delete("id");
-      window.history.pushState({}, "", url);
+    const goToLauncher = () => {
+      if (unsubscribeBook) { unsubscribeBook(); unsubscribeBook = null; }
+      currentBookId = null; currentBookPin = null;
+      const u = new URL(location.href);
+      u.searchParams.delete("book"); u.searchParams.delete("id");
+      history.pushState({}, "", u);
       bootFromUrl();
-    }
+    };
 
-    document.getElementById("switchBookBtn").addEventListener("click", goToLauncher);
-    document.getElementById("pinBackBtn").addEventListener("click", goToLauncher);
+    on("switchBookBtn", "click", goToLauncher);
+    on("pinBackBtn", "click", goToLauncher);
     window.addEventListener("popstate", bootFromUrl);
-
-    document.getElementById("lockBookBtn").addEventListener("click", () => {
+    on("lockBookBtn", "click", () => {
       if (!currentBookId) return;
       sessionStorage.removeItem("nyota_unlocked_" + currentBookId);
       showToast("बुक लॉक हो गई।");
@@ -1666,1091 +1030,390 @@
     });
 
     async function bootFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const bookParam = (params.get("book") || params.get("id") || "").trim().toLowerCase();
-
-      const launcherEl = document.getElementById("launcherView");
-      const pinEl = document.getElementById("pinLockView");
-      const appEl = document.getElementById("appView");
-
+      const bookParam = (new URLSearchParams(location.search).get("book") || "").trim().toLowerCase();
       if (!bookParam) {
         document.body.classList.remove("in-book");
-        launcherEl.style.display = "flex";
-        pinEl.style.display = "none";
-        appEl.style.display = "none";
-        renderRecentBooks();
+        $("launcherView").style.display = "flex";
+        $("pinLockView").style.display = "none";
+        $("appView").style.display = "none";
+        renderRecent();
         return;
       }
-
-      launcherEl.style.display = "none";
-      const bookRef = doc(db, "nyota_books", bookParam);
-
+      $("launcherView").style.display = "none";
       try {
-        const snap = await getDoc(bookRef);
-        if (!snap.exists()) {
-          showToast("यह Custom ID नहीं मिली।");
-          goToLauncher();
-          return;
-        }
+        const snap = await getDoc(doc(db, "nyota_books", bookParam));
+        if (!snap.exists()) { showToast("यह Custom ID नहीं मिली।"); return goToLauncher(); }
         const data = snap.data();
         const savedPin = data.pin ? String(data.pin) : "";
-        const isUnlocked = !savedPin || sessionStorage.getItem("nyota_unlocked_" + bookParam) === savedPin;
-
-        if (!isUnlocked) {
-          currentBookId = bookParam;
-          currentBookPin = savedPin;
+        if (savedPin && sessionStorage.getItem("nyota_unlocked_" + bookParam) !== savedPin) {
+          currentBookId = bookParam; currentBookPin = savedPin;
           document.body.classList.remove("in-book");
-          appEl.style.display = "none";
-          pinEl.style.display = "flex";
-          document.getElementById("pinBookTitle").textContent = data.title || "न्योता बुक";
-          document.getElementById("pinUnlockInput").value = "";
-          document.getElementById("pinErrorMsg").textContent = "";
-          setTimeout(() => document.getElementById("pinUnlockInput").focus(), 100);
+          $("appView").style.display = "none";
+          $("pinLockView").style.display = "flex";
+          $("pinBookTitle").textContent = data.title || "न्योता बुक";
+          $("pinUnlockInput").value = ""; $("pinErrorMsg").textContent = "";
           return;
         }
-
-        pinEl.style.display = "none";
+        $("pinLockView").style.display = "none";
         document.body.classList.add("in-book");
-        appEl.style.display = "block";
-        document.getElementById("lockBookBtn").style.display = savedPin ? "inline-flex" : "none";
+        $("appView").style.display = "block";
+        $("lockBookBtn").style.display = savedPin ? "inline-flex" : "none";
         connectToBook(bookParam);
-      } catch (err) {
-        console.error(err);
-        showToast("कनेक्शन में दिक्कत आई, दोबारा कोशिश करें।");
+      } catch {
+        showToast("कनेक्शन में दिक्कत आई।");
       }
     }
 
-    // ================= PIN UNLOCK HANDLER =================
-    document.getElementById("pinUnlockForm").addEventListener("submit", (e) => {
+    on("pinUnlockForm", "submit", (e) => {
       e.preventDefault();
-      const entered = document.getElementById("pinUnlockInput").value.trim();
-      if (entered === currentBookPin) {
+      if ($("pinUnlockInput").value.trim() === currentBookPin) {
         sessionStorage.setItem("nyota_unlocked_" + currentBookId, currentBookPin);
         bootFromUrl();
       } else {
-        document.getElementById("pinErrorMsg").textContent = "गलत PIN! कृपया सही 4-अंक का PIN डालें।";
-        document.getElementById("pinUnlockInput").value = "";
-        document.getElementById("pinUnlockInput").focus();
+        $("pinErrorMsg").textContent = "गलत PIN!";
+        $("pinUnlockInput").value = "";
       }
     });
 
-    // ================= LOGIN (CUSTOM ID + PIN) =================
-    document.getElementById("loginBookForm").addEventListener("submit", async (e) => {
+    on("loginBookForm", "submit", async (e) => {
       e.preventDefault();
-      let rawId = document.getElementById("loginBookId").value.trim();
-      const pin = document.getElementById("loginBookPin").value.trim();
-      if (!rawId) return;
-
-      try {
-        if (rawId.includes("?")) {
-          const u = new URL(rawId);
-          rawId = u.searchParams.get("book") || u.searchParams.get("id") || rawId;
-        }
-      } catch {}
-      const cleanId = sanitizeCustomId(rawId);
-      if (!cleanId) {
-        showToast("सही Custom ID डालें।");
-        return;
-      }
-
-      const btn = document.getElementById("loginBookBtn");
-      btn.disabled = true;
-      btn.textContent = "जाँच हो रही है...";
-
+      let rawId = $("loginBookId").value.trim();
+      const pin = $("loginBookPin").value.trim();
+      try { if (rawId.includes("?")) { const u = new URL(rawId); rawId = u.searchParams.get("book") || rawId; } } catch {}
+      const cleanId = sanitizeId(rawId);
+      if (!cleanId) return showToast("सही Custom ID डालें।");
+      $("loginBookBtn").disabled = true;
       try {
         const snap = await getDoc(doc(db, "nyota_books", cleanId));
-        if (!snap.exists()) {
-          showToast("यह Custom ID नहीं मिली। नई बुक बनाएँ।");
-          return;
-        }
+        if (!snap.exists()) return showToast("यह Custom ID नहीं मिली।");
         const data = snap.data();
         const savedPin = data.pin ? String(data.pin) : "";
-        if (savedPin && pin !== savedPin) {
-          showToast("गलत PIN! कृपया सही 4-अंक का PIN डालें।");
-          return;
-        }
+        if (savedPin && pin !== savedPin) return showToast("गलत PIN!");
         if (savedPin) sessionStorage.setItem("nyota_unlocked_" + cleanId, savedPin);
         e.target.reset();
         window.openBookById(cleanId);
-      } catch (err) {
-        console.error(err);
-        showToast("लॉगिन करने में दिक्कत आई।");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "बुक खोलें";
-      }
+      } catch { showToast("लॉगिन में दिक्कत आई।"); }
+      finally { $("loginBookBtn").disabled = false; }
     });
 
-    // ================= SIGN UP (CREATE BOOK WITH CUSTOM ID) =================
-    document.getElementById("createBookForm").addEventListener("submit", async (e) => {
+    on("createBookForm", "submit", async (e) => {
       e.preventDefault();
-      const title = document.getElementById("newBookTitle").value.trim();
-      const subtitle = document.getElementById("newBookSub").value.trim() || "तिलक एवं शुभ विवाह शगुन रजिस्टर";
-      const customId = sanitizeCustomId(document.getElementById("newBookCustomId").value);
-      const pin = document.getElementById("newBookPin").value.trim();
-
-      if (!title) return;
-      if (customId.length < 3) {
-        showToast("Custom ID कम से कम 3 अक्षरों की रखें।");
-        return;
-      }
-      if (!/^\d{4}$/.test(pin)) {
-        showToast("कृपया ठीक 4 अंकों का PIN सेट करें।");
-        return;
-      }
-
-      const btn = document.getElementById("createBookBtn");
-      btn.disabled = true;
-      btn.textContent = "ID चेक हो रही है...";
-
+      const title = $("newBookTitle").value.trim();
+      const subtitle = $("newBookSub").value.trim() || "डिजिटल शगुन रजिस्टर";
+      const customId = sanitizeId($("newBookCustomId").value);
+      const pin = $("newBookPin").value.trim();
+      if (customId.length < 3) return showToast("ID कम से कम 3 अक्षरों की रखें।");
+      if (!/^\d{4}$/.test(pin)) return showToast("ठीक 4 अंकों का PIN डालें।");
+      $("createBookBtn").disabled = true;
       try {
-        const bookRef = doc(db, "nyota_books", customId);
-        const existing = await getDoc(bookRef);
-        if (existing.exists()) {
-          showToast("यह ID पहले से किसी ने ली हुई है, दूसरी ID चुनें।");
-          return;
-        }
-
-        await setDoc(bookRef, {
-          title,
-          subtitle,
-          pin,
-          createdAt: new Date().toISOString(),
-          entries: [],
-          deletedEntries: [],
-          archivedRegisters: []
-        });
-        saveRecentBook(customId, title);
+        const ref = doc(db, "nyota_books", customId);
+        if ((await getDoc(ref)).exists()) return showToast("यह ID पहले से मौजूद है।");
+        await setDoc(ref, { title, subtitle, pin, createdAt: new Date().toISOString(), entries: [], deletedEntries: [], archivedRegisters: [] });
+        saveRecent(customId, title);
         sessionStorage.setItem("nyota_unlocked_" + customId, pin);
         e.target.reset();
-        idPreview.textContent = "your-id";
         window.openBookById(customId);
-        showToast("नई न्योता बुक तैयार हो गई!");
-      } catch (err) {
-        console.error(err);
-        showToast("कनेक्शन में दिक्कत आई, कृपया दोबारा प्रयास करें।");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "नई बुक बनाएँ और लिंक पाएँ";
-      }
+      } catch { showToast("कनेक्शन में दिक्कत आई।"); }
+      finally { $("createBookBtn").disabled = false; }
     });
 
-    // ================= LIVE FIRESTORE CONNECTION =================
     function connectToBook(bookId) {
       if (unsubscribeBook) unsubscribeBook();
       currentBookId = bookId;
-
-      const syncDot = document.getElementById("syncDot");
-      const syncText = document.getElementById("syncText");
-      syncDot.classList.add("connecting");
-      syncText.textContent = "क्लाउड से जुड़ रहा है...";
-      document.getElementById("bookIdTag").textContent = "ID: " + bookId;
-
-      const bookRef = doc(db, "nyota_books", bookId);
-
-      unsubscribeBook = onSnapshot(
-        bookRef,
-        (snap) => {
-          if (!snap.exists()) return;
-          const data = snap.data();
-          bookTitle = data.title || "न्योता बुक";
-          bookSubtitle = data.subtitle || "तिलक एवं शुभ विवाह शगुन रजिस्टर";
-
-          entries = Array.isArray(data.entries)
-            ? [...data.entries].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0))
-            : [];
-          deletedEntries = Array.isArray(data.deletedEntries) ? data.deletedEntries : [];
-          archivedRegisters = Array.isArray(data.archivedRegisters) ? data.archivedRegisters : [];
-
-          document.getElementById("bookTitleDisplay").textContent = bookTitle;
-          document.getElementById("bookSubDisplay").textContent = bookSubtitle;
-          document.title = bookTitle + " | न्योता बुक";
-          saveRecentBook(bookId, bookTitle);
-
-          syncDot.classList.remove("connecting");
-          syncText.textContent = snap.metadata.fromCache ? "ऑफ़लाइन मोड (सिंक बाकी)" : "लाइव सिंक चालू";
-
-          updateStats();
-          updateVillageDatalist();
-          renderEntries();
-          renderVillageSummary();
-          renderCharts();
-          renderArchive();
-        },
-        (err) => {
-          console.error(err);
-          syncDot.classList.add("connecting");
-          syncText.textContent = "कनेक्शन त्रुटि";
-          showToast("डेटाबेस से जुड़ने में समस्या आई।");
-        }
-      );
+      $("bookIdTag").textContent = "ID: " + bookId;
+      unsubscribeBook = onSnapshot(doc(db, "nyota_books", bookId), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        bookTitle = d.title || "न्योता बुक";
+        bookSubtitle = d.subtitle || "डिजिटल शगुन रजिस्टर";
+        entries = Array.isArray(d.entries) ? [...d.entries].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)) : [];
+        deletedEntries = Array.isArray(d.deletedEntries) ? d.deletedEntries : [];
+        archivedRegisters = Array.isArray(d.archivedRegisters) ? d.archivedRegisters : [];
+        $("bookTitleDisplay").textContent = bookTitle;
+        $("bookSubDisplay").textContent = bookSubtitle;
+        saveRecent(bookId, bookTitle);
+        $("syncDot").classList.remove("connecting");
+        $("syncText").textContent = snap.metadata.fromCache ? "ऑफ़लाइन मोड" : "लाइव सिंक चालू";
+        updateUI();
+      });
     }
 
-    // ================= SHARE LINK MODAL =================
-    const shareBackdrop = document.getElementById("shareBackdrop");
-    document.getElementById("openShareModalBtn").addEventListener("click", () => {
-      if (!currentBookId) return;
-      document.getElementById("shareUrlBox").textContent = getBookShareUrl(currentBookId);
-      shareBackdrop.classList.add("open");
-    });
-
-    document.getElementById("closeShareModal").addEventListener("click", () => shareBackdrop.classList.remove("open"));
-    shareBackdrop.addEventListener("click", (e) => { if (e.target === shareBackdrop) shareBackdrop.classList.remove("open"); });
-
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      const url = getBookShareUrl(currentBookId);
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast("लिंक कॉपी हो गया! अब कहीं भी पेस्ट करें।");
-      } catch {
-        showToast("लिंक ऊपर बॉक्स से कॉपी कर लें।");
-      }
-    });
-
-    document.getElementById("shareWaLinkBtn").addEventListener("click", () => {
-      const url = getBookShareUrl(currentBookId);
-      const msg = `*${bookTitle}* — डिजिटल न्योता बुक\nCustom ID: *${currentBookId}*\nइस लिंक से आप लाइव न्योता एंट्री जोड़ और देख सकते हैं (खोलने के लिए PIN की ज़रूरत होगी):\n${url}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-    });
-
-    // ================= CONFIRMATION MODAL =================
-    let modalCallback = null;
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalInputWrap = document.getElementById("modalInputWrap");
-    const modalInput = document.getElementById("modalInput");
-    const modalConfirm = document.getElementById("modalConfirm");
-
-    function openModal({ title, desc, confirmText, confirmClass = "danger", showInput = false, defaultInput = "", onConfirm }) {
-      modalTitle.textContent = title;
-      modalDesc.textContent = desc;
-      modalConfirm.textContent = confirmText;
-      modalConfirm.className = "m-btn " + confirmClass;
-      modalInputWrap.style.display = showInput ? "block" : "none";
-      modalInput.value = defaultInput;
-      modalCallback = onConfirm;
-      modalBackdrop.classList.add("open");
-      if (showInput) setTimeout(() => modalInput.focus(), 80);
+    function updateUI() {
+      const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      $("statCount").textContent = entries.length;
+      $("statCash").textContent = formatINR(totalCash);
+      $("statGifts").textContent = entries.filter((e) => e.gift).length;
+      $("navCountBadge").textContent = entries.length;
+      $("villageSuggestions").innerHTML = [...new Set(entries.map((e) => e.village).filter(Boolean))].map((v) => `<option value="${esc(v)}">`).join("");
+      renderEntries();
+      renderVillageSummary();
+      renderCharts();
+      renderArchive();
     }
 
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      modalCallback = null;
-    }
-
-    document.getElementById("modalCancel").addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
-    modalConfirm.addEventListener("click", () => {
-      const val = modalInput.value.trim();
-      const cb = modalCallback;
-      closeModal();
-      if (cb) cb(val);
-    });
-
-    // ================= NAVIGATION =================
+    // Tabs
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
+        const t = btn.dataset.tab;
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + target));
-        if (target === "register") renderEntries();
-        if (target === "report") {
-          renderVillageSummary();
-          renderCharts();
-        }
-        if (target === "archive") renderArchive();
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + t));
+        if (t === "report") { renderVillageSummary(); renderCharts(); }
+        scrollTo({ top: 0, behavior: "smooth" });
       });
     });
-
     document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        const sub = btn.dataset.sub;
-        document.getElementById("archiveDeletedList").style.display = sub === "deleted" ? "block" : "none";
-        document.getElementById("archiveRegistersList").style.display = sub === "registers" ? "block" : "none";
+        $("archiveDeletedList").style.display = btn.dataset.sub === "deleted" ? "block" : "none";
+        $("archiveRegistersList").style.display = btn.dataset.sub === "registers" ? "block" : "none";
       });
     });
 
-    // ================= QUICK AMOUNT & GIFTS =================
-    const guestVillageInput = document.getElementById("guestVillage");
-    const customAmountInput = document.getElementById("customAmount");
-
+    // Quick Amount & Gifts
     document.querySelectorAll(".amt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const amt = Number(btn.dataset.amt);
-        if (selectedQuickAmt === amt) {
-          selectedQuickAmt = 0;
-          btn.classList.remove("selected");
-          customAmountInput.value = "";
-        } else {
-          selectedQuickAmt = amt;
-          document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          customAmountInput.value = amt;
-        }
+        selectedQuickAmt = selectedQuickAmt === amt ? 0 : amt;
+        document.querySelectorAll(".amt-btn").forEach((b) => b.classList.toggle("selected", Number(b.dataset.amt) === selectedQuickAmt));
+        $("customAmount").value = selectedQuickAmt || "";
       });
     });
-
-    customAmountInput.addEventListener("input", () => {
-      selectedQuickAmt = Number(customAmountInput.value) || 0;
-      document.querySelectorAll(".amt-btn").forEach((b) => {
-        b.classList.toggle("selected", Number(b.dataset.amt) === selectedQuickAmt);
-      });
+    on("customAmount", "input", () => {
+      selectedQuickAmt = Number($("customAmount").value) || 0;
+      document.querySelectorAll(".amt-btn").forEach((b) => b.classList.toggle("selected", Number(b.dataset.amt) === selectedQuickAmt));
     });
-
     document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const g = chip.dataset.gift;
-        if (selectedGifts.has(g)) {
-          selectedGifts.delete(g);
-          chip.classList.remove("selected");
-        } else {
-          selectedGifts.add(g);
-          chip.classList.add("selected");
-        }
+        selectedGifts.has(g) ? selectedGifts.delete(g) : selectedGifts.add(g);
+        chip.classList.toggle("selected");
       });
     });
 
-    // ================= ADD ENTRY (CONFLICT-FREE ARRAYUNION) =================
-    document.getElementById("entryForm").addEventListener("submit", async (e) => {
+    // Add Entry
+    on("entryForm", "submit", async (e) => {
       e.preventDefault();
       if (!currentBookId) return;
+      const name = $("guestName").value.trim();
+      const village = $("guestVillage").value.trim();
+      const relation = $("guestRelation").value.trim();
+      const amount = Number($("customAmount").value) || 0;
+      const giftText = [...selectedGifts, $("customGift").value.trim()].filter(Boolean).join(", ");
+      if (!name || !village) return showToast("नाम और गाँव/शहर भरें।");
+      if (amount <= 0 && !giftText) return showToast("राशि या उपहार जोड़ें।");
 
-      const name = document.getElementById("guestName").value.trim();
-      const village = guestVillageInput.value.trim();
-      const relation = document.getElementById("guestRelation").value.trim();
-      const amount = Number(customAmountInput.value) || 0;
-      const extraGift = document.getElementById("customGift").value.trim();
-
-      const giftArr = Array.from(selectedGifts);
-      if (extraGift) giftArr.push(extraGift);
-      const giftText = giftArr.join(", ");
-
-      if (!name || !village) {
-        showToast("कृपया नाम और गाँव/शहर भरें।");
-        return;
-      }
-      if (amount <= 0 && !giftText) {
-        showToast("कृपया नकद राशि या उपहार में से कुछ जोड़ें।");
-        return;
-      }
-
-      const saveBtn = document.getElementById("saveEntryBtn");
-      saveBtn.disabled = true;
-
-      const newEntry = {
-        id: Date.now().toString() + "_" + Math.floor(Math.random() * 1000),
-        createdAtMs: Date.now(),
-        name,
-        village,
-        relation,
-        amount,
-        gift: giftText,
+      $("saveEntryBtn").disabled = true;
+      const entry = {
+        id: Date.now() + "_" + Math.floor(Math.random() * 1000),
+        createdAtMs: Date.now(), name, village, relation, amount, gift: giftText,
         time: new Date().toLocaleString("hi-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
       };
-
       try {
-        const bookRef = doc(db, "nyota_books", currentBookId);
-        await updateDoc(bookRef, { entries: arrayUnion(newEntry) });
-
-        e.target.reset();
-        selectedQuickAmt = 0;
-        selectedGifts.clear();
+        await updateDoc(doc(db, "nyota_books", currentBookId), { entries: arrayUnion(entry) });
+        e.target.reset(); selectedQuickAmt = 0; selectedGifts.clear();
         document.querySelectorAll(".amt-btn, .chip").forEach((el) => el.classList.remove("selected"));
-        document.getElementById("guestName").focus();
-        showToast("एंट्री लाइव सेव हो गई!");
-      } catch (err) {
-        console.error(err);
-        showToast("सेव करने में समस्या आई, दोबारा प्रयास करें।");
-      } finally {
-        saveBtn.disabled = false;
-      }
+        showToast("एंट्री सेव हो गई ✓");
+      } catch { showToast("सेव करने में दिक्कत आई।"); }
+      finally { $("saveEntryBtn").disabled = false; }
     });
 
-    // ================= STATS & DATALIST =================
-    function updateStats() {
-      const totalCash = entries.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-      const totalGifts = entries.filter((item) => item.gift && item.gift.trim() !== "").length;
-      document.getElementById("statCount").textContent = entries.length;
-      document.getElementById("statCash").textContent = formatINR(totalCash);
-      document.getElementById("statGifts").textContent = totalGifts;
-      document.getElementById("navCountBadge").textContent = entries.length;
-    }
-
-    function updateVillageDatalist() {
-      const villages = [...new Set(entries.map((e) => e.village).filter(Boolean))];
-      document.getElementById("villageSuggestions").innerHTML = villages
-        .map((v) => `<option value="${escapeHtml(v)}">`)
-        .join("");
-    }
-
-    // ================= RENDER REGISTER =================
-    const searchInput = document.getElementById("searchInput");
-    searchInput.addEventListener("input", renderEntries);
-
+    on("searchInput", "input", renderEntries);
     function renderEntries() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = entries.filter(
-        (e) =>
-          e.name.toLowerCase().includes(q) ||
-          e.village.toLowerCase().includes(q) ||
-          (e.gift && e.gift.toLowerCase().includes(q)) ||
-          (e.relation && e.relation.toLowerCase().includes(q))
-      );
-
-      const container = document.getElementById("entryList");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">अभी कोई एंट्री नहीं है।</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map(
-          (item) => `
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      const list = entries.filter((e) => (e.name + e.village + (e.gift || "") + (e.relation || "")).toLowerCase().includes(q));
+      $("entryList").innerHTML = list.length ? list.map((item) => `
         <div class="entry-card">
           <div>
-            <div class="entry-name">${escapeHtml(item.name)}</div>
-            <div class="entry-meta">${escapeHtml(item.village)}${item.relation ? " • " + escapeHtml(item.relation) : ""} • ${escapeHtml(item.time)}</div>
-            ${item.gift ? `<span class="gift-tag">${escapeHtml(item.gift)}</span>` : ""}
+            <div class="entry-name">${esc(item.name)}</div>
+            <div class="entry-meta">${esc(item.village)}${item.relation ? " • " + esc(item.relation) : ""} • ${esc(item.time)}</div>
+            ${item.gift ? `<span class="gift-tag">${esc(item.gift)}</span>` : ""}
           </div>
-          <div class="entry-right">
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
             ${item.amount > 0 ? `<span class="cash-pill">${formatINR(item.amount)}</span>` : ""}
             <button type="button" class="btn-xs danger" onclick="window.confirmDeleteEntry('${item.id}')">हटाएँ</button>
           </div>
-        </div>`
-        )
-        .join("");
+        </div>`).join("") : `<div class="empty-state">अभी कोई एंट्री नहीं है।</div>`;
     }
 
-    // ================= SAFE CLOUD TRANSACTIONS =================
-    async function mutateBook(updater, successMsg) {
-      if (!currentBookId) return;
-      const bookRef = doc(db, "nyota_books", currentBookId);
+    // Modal
+    let modalCb = null;
+    function openModal({ title, desc, confirmText = "हाँ", showInput = false, defaultInput = "", onConfirm }) {
+      $("modalTitle").textContent = title;
+      $("modalDesc").textContent = desc;
+      $("modalConfirm").textContent = confirmText;
+      $("modalInputWrap").style.display = showInput ? "block" : "none";
+      $("modalInput").value = defaultInput;
+      modalCb = onConfirm;
+      $("modalBackdrop").classList.add("open");
+    }
+    on("modalCancel", "click", () => $("modalBackdrop").classList.remove("open"));
+    on("modalConfirm", "click", () => {
+      const v = $("modalInput").value.trim();
+      const cb = modalCb; modalCb = null;
+      $("modalBackdrop").classList.remove("open");
+      if (cb) cb(v);
+    });
+
+    async function mutateBook(updater, msg) {
+      const ref = doc(db, "nyota_books", currentBookId);
       try {
         await runTransaction(db, async (tx) => {
-          const snap = await tx.get(bookRef);
+          const snap = await tx.get(ref);
           if (!snap.exists()) return;
-          const data = snap.data();
+          const d = snap.data();
           const next = updater({
-            entries: Array.isArray(data.entries) ? [...data.entries] : [],
-            deletedEntries: Array.isArray(data.deletedEntries) ? [...data.deletedEntries] : [],
-            archivedRegisters: Array.isArray(data.archivedRegisters) ? [...data.archivedRegisters] : []
+            entries: Array.isArray(d.entries) ? [...d.entries] : [],
+            deletedEntries: Array.isArray(d.deletedEntries) ? [...d.deletedEntries] : [],
+            archivedRegisters: Array.isArray(d.archivedRegisters) ? [...d.archivedRegisters] : []
           });
-          if (next) tx.update(bookRef, next);
+          if (next) tx.update(ref, next);
         });
-        if (successMsg) showToast(successMsg);
-      } catch (err) {
-        console.error(err);
-        showToast("अपडेट करने में समस्या आई, दोबारा प्रयास करें।");
-      }
+        if (msg) showToast(msg);
+      } catch { showToast("अपडेट में दिक्कत आई।"); }
     }
 
-    window.confirmDeleteEntry = function (id) {
+    window.confirmDeleteEntry = (id) => {
       const item = entries.find((e) => e.id === id);
       if (!item) return;
-
       openModal({
-        title: "एंट्री आर्काइव में भेजें?",
-        desc: `क्या आप "${item.name}" (${formatINR(item.amount)}) को मुख्य रजिस्टर से हटाना चाहते हैं? यह डेटा आर्काइव में सुरक्षित रहेगा।`,
-        confirmText: "हाँ, आर्काइव करें",
-        confirmClass: "danger",
-        onConfirm: () => {
-          mutateBook((state) => {
-            const target = state.entries.find((e) => e.id === id);
-            if (!target) return null;
-            return {
-              entries: state.entries.filter((e) => e.id !== id),
-              deletedEntries: [{ ...target, deletedAt: new Date().toLocaleString("hi-IN") }, ...state.deletedEntries]
-            };
-          }, "एंट्री आर्काइव में सुरक्षित कर दी गई।");
-        }
+        title: "आर्काइव में भेजें?",
+        desc: `"${item.name}" को आर्काइव में सुरक्षित किया जाएगा।`,
+        confirmText: "आर्काइव करें",
+        onConfirm: () => mutateBook((s) => {
+          const t = s.entries.find((x) => x.id === id);
+          if (!t) return null;
+          return { entries: s.entries.filter((x) => x.id !== id), deletedEntries: [{ ...t, deletedAt: new Date().toLocaleString("hi-IN") }, ...s.deletedEntries] };
+        }, "आर्काइव में सुरक्षित हो गया।")
       });
     };
 
-    // ================= CHARTS (BAR + PIE/DONUT) =================
     function renderCharts() {
-      const barEmpty = document.getElementById("barEmpty");
-      const barWrap = document.getElementById("barWrap");
-      const pieEmpty = document.getElementById("pieEmpty");
-      const pieWrap = document.getElementById("pieWrap");
-
       if (typeof Chart === "undefined") return;
-
-      const vMap = {};
-      entries.forEach((e) => {
-        vMap[e.village] = (vMap[e.village] || 0) + (Number(e.amount) || 0);
-      });
+      const vMap = {}; entries.forEach((e) => { vMap[e.village] = (vMap[e.village] || 0) + (Number(e.amount) || 0); });
       const vSorted = Object.entries(vMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
-
       if (!vSorted.length || vSorted.every((x) => x[1] === 0)) {
-        barEmpty.style.display = "block";
-        barWrap.style.display = "none";
+        $("barEmpty").style.display = "block"; $("barWrap").style.display = "none";
       } else {
-        barEmpty.style.display = "none";
-        barWrap.style.display = "block";
+        $("barEmpty").style.display = "none"; $("barWrap").style.display = "block";
         if (barChartInstance) barChartInstance.destroy();
-        barChartInstance = new Chart(document.getElementById("villageBarChart"), {
+        barChartInstance = new Chart($("villageBarChart"), {
           type: "bar",
-          data: {
-            labels: vSorted.map((x) => x[0]),
-            datasets: [{
-              label: "कुल राशि (₹)",
-              data: vSorted.map((x) => x[1]),
-              backgroundColor: "#18181b",
-              borderRadius: 8,
-              maxBarThickness: 36
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true, grid: { color: "#f4f4f5" } },
-              x: { grid: { display: false } }
-            }
-          }
+          data: { labels: vSorted.map((x) => x[0]), datasets: [{ data: vSorted.map((x) => x[1]), backgroundColor: "#e4e4e7", borderRadius: 6, maxBarThickness: 32 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: "#a1a1aa" }, grid: { display: false } }, y: { ticks: { color: "#a1a1aa" }, grid: { color: "rgba(255,255,255,0.06)" } } } }
         });
       }
-
-      const amtMap = {};
-      entries.forEach((e) => {
-        const a = Number(e.amount) || 0;
-        if (a > 0) {
-          const key = "₹" + a;
-          amtMap[key] = (amtMap[key] || 0) + 1;
-        }
-      });
-      const amtEntries = Object.entries(amtMap).sort((a, b) => b[1] - a[1]);
-
-      if (!amtEntries.length) {
-        pieEmpty.style.display = "block";
-        pieWrap.style.display = "none";
+      const aMap = {}; entries.forEach((e) => { if (e.amount > 0) aMap["₹" + e.amount] = (aMap["₹" + e.amount] || 0) + 1; });
+      const aArr = Object.entries(aMap).sort((a, b) => b[1] - a[1]);
+      if (!aArr.length) {
+        $("pieEmpty").style.display = "block"; $("pieWrap").style.display = "none";
       } else {
-        pieEmpty.style.display = "none";
-        pieWrap.style.display = "block";
+        $("pieEmpty").style.display = "none"; $("pieWrap").style.display = "block";
         if (pieChartInstance) pieChartInstance.destroy();
-        pieChartInstance = new Chart(document.getElementById("amountPieChart"), {
+        pieChartInstance = new Chart($("amountPieChart"), {
           type: "doughnut",
-          data: {
-            labels: amtEntries.map((x) => x[0]),
-            datasets: [{
-              data: amtEntries.map((x) => x[1]),
-              backgroundColor: ["#09090b", "#059669", "#2563eb", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#52525b"],
-              borderWidth: 2,
-              borderColor: "#ffffff"
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: "58%",
-            plugins: {
-              legend: { position: "right", labels: { boxWidth: 12, font: { size: 12 } } }
-            }
-          }
+          data: { labels: aArr.map((x) => x[0]), datasets: [{ data: aArr.map((x) => x[1]), backgroundColor: ["#f4f4f5", "#10b981", "#71717a", "#f59e0b", "#3f3f46"], borderColor: "#111114", borderWidth: 2 }] },
+          options: { responsive: true, maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "right", labels: { color: "#d4d4d8", boxWidth: 10 } } } }
         });
       }
     }
 
-    // ================= VILLAGE SUMMARY =================
     function renderVillageSummary() {
-      const map = {};
-      entries.forEach((e) => {
-        if (!map[e.village]) map[e.village] = { count: 0, cash: 0 };
-        map[e.village].count += 1;
-        map[e.village].cash += Number(e.amount) || 0;
-      });
-
-      const list = Object.entries(map).sort((a, b) => b[1].cash - a[1].cash);
-      const box = document.getElementById("villageSummary");
-
-      if (!list.length) {
-        box.innerHTML = `<div class="empty-state" style="padding:18px;">अभी कोई डेटा नहीं है।</div>`;
-        return;
-      }
-
-      box.innerHTML = list
-        .map(
-          ([village, info]) => `
-        <div class="village-row">
-          <div>
-            <div class="v-name">${escapeHtml(village)}</div>
-            <div class="v-sub">${info.count} अतिथि</div>
-          </div>
-          <div class="v-amt">${formatINR(info.cash)}</div>
-        </div>`
-        )
-        .join("");
+      const m = {}; entries.forEach((e) => { if (!m[e.village]) m[e.village] = { c: 0, s: 0 }; m[e.village].c++; m[e.village].s += Number(e.amount) || 0; });
+      const arr = Object.entries(m).sort((a, b) => b[1].s - a[1].s);
+      $("villageSummary").innerHTML = arr.length ? arr.map(([v, i]) => `<div class="village-row"><div><strong>${esc(v)}</strong> <span style="color:var(--dim); font-size:0.75rem;">(${i.c})</span></div><div class="v-amt">${formatINR(i.s)}</div></div>`).join("") : `<div class="empty-state">अभी कोई डेटा नहीं है।</div>`;
     }
 
-    // ================= START NEW REGISTER =================
-    document.getElementById("startNewRegBtn").addEventListener("click", () => {
-      if (!entries.length) {
-        showToast("मौजूदा रजिस्टर पहले से खाली है।");
-        return;
-      }
+    function renderArchive() {
+      $("archiveDeletedList").innerHTML = deletedEntries.length ? deletedEntries.map((item) => `
+        <div class="entry-card">
+          <div><div class="entry-name">${esc(item.name)}</div><div class="entry-meta">${esc(item.village)}</div></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-xs dark" onclick="window.restoreDel('${item.id}')">वापस लाएँ</button>
+            <button type="button" class="btn-xs danger" onclick="window.permDel('${item.id}')">हटाएँ</button>
+          </div>
+        </div>`).join("") : `<div class="empty-state">कोई हटाई गई एंट्री नहीं है।</div>`;
 
-      const defaultName = bookTitle + " - " + new Date().toLocaleDateString("hi-IN");
+      $("archiveRegistersList").innerHTML = archivedRegisters.length ? archivedRegisters.map((r) => `
+        <div class="entry-card">
+          <div><div class="entry-name">${esc(r.name)}</div><div class="entry-meta">${r.count} लोग • ${formatINR(r.totalCash)}</div></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-xs dark" onclick="window.restoreReg('${r.id}')">वापस</button>
+            <button type="button" class="btn-xs danger" onclick="window.permDelReg('${r.id}')">हटाएँ</button>
+          </div>
+        </div>`).join("") : `<div class="empty-state">कोई आर्काइव्ड रजिस्टर नहीं है।</div>`;
+    }
+
+    window.restoreDel = (id) => mutateBook((s) => { const t = s.deletedEntries.find((x) => x.id === id); return t ? { deletedEntries: s.deletedEntries.filter((x) => x.id !== id), entries: [t, ...s.entries] } : null; }, "वापस आ गई ✓");
+    window.permDel = (id) => mutateBook((s) => ({ deletedEntries: s.deletedEntries.filter((x) => x.id !== id) }), "स्थायी रूप से हटाई गई।");
+    window.restoreReg = (id) => mutateBook((s) => { const t = s.archivedRegisters.find((x) => x.id === id); return t ? { entries: [...(t.entries || []), ...s.entries], archivedRegisters: s.archivedRegisters.filter((x) => x.id !== id) } : null; }, "रजिस्टर वापस आ गया।");
+    window.permDelReg = (id) => mutateBook((s) => ({ archivedRegisters: s.archivedRegisters.filter((x) => x.id !== id) }), "रजिस्टर हटाया गया।");
+
+    on("startNewRegBtn", "click", () => {
+      if (!entries.length) return showToast("रजिस्टर पहले से खाली है।");
       openModal({
         title: "नया रजिस्टर शुरू करें",
-        desc: `मौजूदा ${entries.length} एंट्रीज़ को नाम देकर आर्काइव में सेव करें, ताकि मुख्य पेज खाली हो सके:`,
-        confirmText: "आर्काइव कर नया शुरू करें",
-        confirmClass: "dark",
+        desc: "मौजूदा रजिस्टर आर्काइव में सेव होगा:",
+        confirmText: "आर्काइव करें",
         showInput: true,
-        defaultInput: defaultName,
-        onConfirm: (regName) => {
-          mutateBook((state) => {
-            if (!state.entries.length) return null;
-            const totalCash = state.entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-            const newReg = {
-              id: "reg_" + Date.now(),
-              name: regName || defaultName,
-              archivedAt: new Date().toLocaleString("hi-IN"),
-              count: state.entries.length,
-              totalCash,
-              entries: [...state.entries]
-            };
-            return {
-              entries: [],
-              archivedRegisters: [newReg, ...state.archivedRegisters]
-            };
-          }, "पुराना रजिस्टर आर्काइव हो गया!");
-        }
+        defaultInput: bookTitle + " - " + new Date().toLocaleDateString("hi-IN"),
+        onConfirm: (name) => mutateBook((s) => ({
+          entries: [],
+          archivedRegisters: [{ id: "reg_" + Date.now(), name: name || bookTitle, archivedAt: new Date().toLocaleString("hi-IN"), count: s.entries.length, totalCash: s.entries.reduce((a, b) => a + (Number(b.amount) || 0), 0), entries: [...s.entries] }, ...s.archivedRegisters]
+        }), "नया रजिस्टर तैयार ✓")
       });
     });
 
-    // ================= RENDER ARCHIVE + PERMANENT DELETE =================
-    function renderArchive() {
-      const delBox = document.getElementById("archiveDeletedList");
-      if (!deletedEntries.length) {
-        delBox.innerHTML = `<div class="empty-state">कोई हटाई गई एंट्री नहीं है।</div>`;
-      } else {
-        delBox.innerHTML = deletedEntries
-          .map(
-            (item) => `
-          <div class="entry-card" style="margin-bottom:10px;">
-            <div>
-              <div class="entry-name">${escapeHtml(item.name)}</div>
-              <div class="entry-meta">${escapeHtml(item.village)} • हटाया: ${escapeHtml(item.deletedAt)}</div>
-              ${item.gift ? `<span class="gift-tag">${escapeHtml(item.gift)}</span>` : ""}
-            </div>
-            <div class="entry-right">
-              ${item.amount > 0 ? `<span class="cash-pill">${formatINR(item.amount)}</span>` : ""}
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-xs dark" onclick="window.restoreDeletedEntry('${item.id}')">वापस लाएँ</button>
-                <button type="button" class="btn-xs danger" onclick="window.permanentDeleteEntry('${item.id}')">स्थायी हटाएँ</button>
-              </div>
-            </div>
-          </div>`
-          )
-          .join("");
-      }
+    on("clearAllArchiveBtn", "click", () => openModal({
+      title: "सारा आर्काइव खाली करें?",
+      desc: "सभी आर्काइव्ड डेटा स्थायी रूप से मिट जाएगा।",
+      confirmText: "खाली करें",
+      onConfirm: () => mutateBook(() => ({ deletedEntries: [], archivedRegisters: [] }), "आर्काइव खाली हो गया।")
+    }));
 
-      const regBox = document.getElementById("archiveRegistersList");
-      if (!archivedRegisters.length) {
-        regBox.innerHTML = `<div class="empty-state">अभी कोई आर्काइव्ड रजिस्टर नहीं है।</div>`;
-      } else {
-        regBox.innerHTML = archivedRegisters
-          .map(
-            (reg) => `
-          <div class="arch-card">
-            <div class="arch-top">
-              <div>
-                <div class="entry-name">${escapeHtml(reg.name)}</div>
-                <div class="entry-meta">${reg.count} लोग • सेव: ${escapeHtml(reg.archivedAt)}</div>
-              </div>
-              <span class="cash-pill">${formatINR(reg.totalCash)}</span>
-            </div>
-            <div class="arch-actions">
-              <button type="button" class="btn-xs dark" onclick="window.restoreArchivedRegister('${reg.id}')">वापस लाएँ</button>
-              <button type="button" class="btn-xs green" onclick="window.downloadRegisterCsv('${reg.id}')">CSV डाउनलोड</button>
-              <button type="button" class="btn-xs danger" onclick="window.permanentDeleteRegister('${reg.id}')">हमेशा के लिए हटाएँ</button>
-            </div>
-          </div>`
-          )
-          .join("");
-      }
-    }
+    // Share Modal
+    on("openShareModalBtn", "click", () => { $("shareUrlBox").textContent = getShareUrl(currentBookId); $("shareBackdrop").classList.add("open"); });
+    on("closeShareModal", "click", () => $("shareBackdrop").classList.remove("open"));
+    on("copyLinkBtn", "click", () => {
+      const ta = document.createElement("textarea"); ta.value = getShareUrl(currentBookId);
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      showToast("लिंक कॉपी हो गया ✓");
+    });
+    on("shareWaLinkBtn", "click", () => window.open("https://wa.me/?text=" + encodeURIComponent(`*${bookTitle}*\nID: ${currentBookId}\n${getShareUrl(currentBookId)}`), "_blank"));
 
-    window.restoreDeletedEntry = function (id) {
-      mutateBook((state) => {
-        const target = state.deletedEntries.find((e) => e.id === id);
-        if (!target) return null;
-        return {
-          deletedEntries: state.deletedEntries.filter((e) => e.id !== id),
-          entries: [target, ...state.entries]
-        };
-      }, "एंट्री मुख्य रजिस्टर में वापस आ गई!");
-    };
-
-    window.permanentDeleteEntry = function (id) {
-      const item = deletedEntries.find((e) => e.id === id);
-      if (!item) return;
-      openModal({
-        title: "हमेशा के लिए हटाएँ?",
-        desc: `"${item.name}" (${formatINR(item.amount)}) का डेटा स्थायी रूप से मिट जाएगा और वापस नहीं लाया जा सकेगा।`,
-        confirmText: "हाँ, हमेशा के लिए मिटाएँ",
-        confirmClass: "danger",
-        onConfirm: () => {
-          mutateBook((state) => ({
-            deletedEntries: state.deletedEntries.filter((e) => e.id !== id)
-          }), "एंट्री स्थायी रूप से हटा दी गई।");
-        }
-      });
-    };
-
-    window.restoreArchivedRegister = function (regId) {
-      const reg = archivedRegisters.find((r) => r.id === regId);
-      if (!reg) return;
-      openModal({
-        title: "आर्काइव्ड रजिस्टर वापस लाएँ?",
-        desc: `"${reg.name}" की ${reg.count} एंट्रीज़ मुख्य रजिस्टर में जुड़ जाएँगी।`,
-        confirmText: "हाँ, वापस लाएँ",
-        confirmClass: "dark",
-        onConfirm: () => {
-          mutateBook((state) => {
-            const target = state.archivedRegisters.find((r) => r.id === regId);
-            if (!target) return null;
-            return {
-              entries: [...(target.entries || []), ...state.entries],
-              archivedRegisters: state.archivedRegisters.filter((r) => r.id !== regId)
-            };
-          }, "रजिस्टर मुख्य पेज पर वापस आ गया!");
-        }
-      });
-    };
-
-    window.permanentDeleteRegister = function (regId) {
-      const reg = archivedRegisters.find((r) => r.id === regId);
-      if (!reg) return;
-      openModal({
-        title: "पूरा रजिस्टर हमेशा के लिए हटाएँ?",
-        desc: `"${reg.name}" (${reg.count} एंट्रीज़) स्थायी रूप से मिट जाएगा। इसे वापस नहीं लाया जा सकेगा।`,
-        confirmText: "हाँ, स्थायी रूप से मिटाएँ",
-        confirmClass: "danger",
-        onConfirm: () => {
-          mutateBook((state) => ({
-            archivedRegisters: state.archivedRegisters.filter((r) => r.id !== regId)
-          }), "रजिस्टर हमेशा के लिए मिटा दिया गया।");
-        }
-      });
-    };
-
-    document.getElementById("clearAllArchiveBtn").addEventListener("click", () => {
-      if (!deletedEntries.length && !archivedRegisters.length) {
-        showToast("आर्काइव पहले से खाली है।");
-        return;
-      }
-      openModal({
-        title: "सारा आर्काइव हमेशा के लिए खाली करें?",
-        desc: "सभी हटाई गई एंट्रीज़ और सभी पुराने आर्काइव्ड रजिस्टर्स स्थायी रूप से मिट जाएँगे। (आपका मुख्य सक्रिय रजिस्टर सुरक्षित रहेगा।)",
-        confirmText: "हाँ, सारा आर्काइव मिटाएँ",
-        confirmClass: "danger",
-        onConfirm: () => {
-          mutateBook(() => ({
-            deletedEntries: [],
-            archivedRegisters: []
-          }), "सारा आर्काइव स्थायी रूप से खाली हो गया।");
-        }
-      });
+    // Exports
+    on("exportCsvBtn", "click", () => {
+      if (!entries.length) return showToast("कोई एंट्री नहीं है।");
+      const csv = "\uFEFFनाम,गाँव/शहर,रिश्ता,राशि,उपहार,समय\n" + entries.map((e) => `"${e.name}","${e.village}","${e.relation || ""}",${e.amount || 0},"${e.gift || ""}","${e.time || ""}"`).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `Nyota-${currentBookId}.csv`; a.click();
     });
 
-    // ================= 1. ACTIVE CSV EXPORT =================
-    function generateCsv(dataArray, filename) {
-      if (!dataArray.length) {
-        showToast("डाउनलोड करने के लिए कोई एंट्री नहीं है।");
-        return;
-      }
-      const headers = ["नाम", "गाँव/शहर", "रिश्ता/नोट", "नकद राशि (₹)", "कपड़े/उपहार", "समय"];
-      const rows = dataArray.map((e) => [
-        `"${(e.name || "").replace(/"/g, '""')}"`,
-        `"${(e.village || "").replace(/"/g, '""')}"`,
-        `"${(e.relation || "").replace(/"/g, '""')}"`,
-        e.amount || 0,
-        `"${(e.gift || "").replace(/"/g, '""')}"`,
-        `"${(e.time || "").replace(/"/g, '""')}"`
-      ]);
-      const csv = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      showToast("Excel (CSV) डाउनलोड हो गई!");
-    }
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      generateCsv(entries, `Nyota-${currentBookId}-${new Date().toISOString().slice(0, 10)}.csv`);
-    });
-
-    window.downloadRegisterCsv = function (regId) {
-      const reg = archivedRegisters.find((r) => r.id === regId);
-      if (reg) generateCsv(reg.entries, `${reg.name.replace(/\s+/g, "-")}.csv`);
-    };
-
-    // ================= 2. DIRECT PDF BUILDER =================
-    async function buildPdfBlob() {
-      if (!entries.length) {
-        showToast("PDF बनाने के लिए कोई एंट्री नहीं है।");
-        return null;
-      }
-      if (typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") {
-        showToast("PDF लाइब्रेरी लोड होने के लिए इंटरनेट चाहिए।");
-        return null;
-      }
-
-      const totalCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      const totalGifts = entries.filter((e) => e.gift && e.gift.trim() !== "").length;
-      const sheet = document.getElementById("pdfExportSheet");
-
-      sheet.innerHTML = `
-        <div style="border-bottom:2px solid #09090b; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-end;">
-          <div>
-            <div style="font-size:22px; font-weight:800; color:#09090b;">${escapeHtml(bookTitle)} — शगुन रिपोर्ट</div>
-            <div style="font-size:13px; color:#52525b; margin-top:2px;">${escapeHtml(bookSubtitle)}</div>
-          </div>
-          <div style="font-size:12px; color:#52525b; text-align:right;">
-            दिनांक: ${new Date().toLocaleDateString("hi-IN")}
-          </div>
-        </div>
-
-        <div style="display:flex; gap:12px; margin-bottom:18px;">
-          <div style="flex:1; background:#f4f4f5; border:1px solid #e4e4e7; border-radius:10px; padding:10px; text-align:center;">
-            <div style="font-size:12px; color:#52525b;">कुल अतिथि</div>
-            <div style="font-size:18px; font-weight:800; color:#09090b;">${entries.length}</div>
-          </div>
-          <div style="flex:1; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px; text-align:center;">
-            <div style="font-size:12px; color:#065f46;">कुल नकद राशि</div>
-            <div style="font-size:18px; font-weight:800; color:#059669;">${formatINR(totalCash)}</div>
-          </div>
-          <div style="flex:1; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px; text-align:center;">
-            <div style="font-size:12px; color:#92400e;">उपहार</div>
-            <div style="font-size:18px; font-weight:800; color:#b45309;">${totalGifts}</div>
-          </div>
-        </div>
-
-        <table style="width:100%; border-collapse:collapse; font-size:12px;">
-          <thead>
-            <tr style="background:#09090b; color:#ffffff; text-align:left;">
-              <th style="padding:8px; border:1px solid #27272a; width:36px;">क्र.</th>
-              <th style="padding:8px; border:1px solid #27272a;">अतिथि का नाम</th>
-              <th style="padding:8px; border:1px solid #27272a;">गाँव / शहर</th>
-              <th style="padding:8px; border:1px solid #27272a;">रिश्ता</th>
-              <th style="padding:8px; border:1px solid #27272a; text-align:right;">राशि (₹)</th>
-              <th style="padding:8px; border:1px solid #27272a;">उपहार</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${entries
-              .map(
-                (item, idx) => `
-              <tr style="background:${idx % 2 === 0 ? "#ffffff" : "#fafafa"};">
-                <td style="padding:7px 8px; border:1px solid #e4e4e7;">${idx + 1}</td>
-                <td style="padding:7px 8px; border:1px solid #e4e4e7; font-weight:700;">${escapeHtml(item.name)}</td>
-                <td style="padding:7px 8px; border:1px solid #e4e4e7;">${escapeHtml(item.village)}</td>
-                <td style="padding:7px 8px; border:1px solid #e4e4e7;">${escapeHtml(item.relation || "-")}</td>
-                <td style="padding:7px 8px; border:1px solid #e4e4e7; text-align:right; font-weight:700; color:#059669;">${item.amount > 0 ? formatINR(item.amount) : "-"}</td>
-                <td style="padding:7px 8px; border:1px solid #e4e4e7;">${escapeHtml(item.gift || "-")}</td>
-              </tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      `;
-
-      const canvas = await html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
-      const imgData = canvas.toDataURL("image/jpeg", 0.95);
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF("p", "mm", "a4");
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const imgWidth = pageWidth;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-      let heightLeft = imgHeight;
-      let position = 0;
-
-      pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
-
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-      }
-
+    on("directPdfBtn", "click", async () => {
+      if (!entries.length || typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") return showToast("PDF के लिए एंट्री व इंटरनेट चाहिए।");
+      const sheet = $("pdfExportSheet");
+      sheet.innerHTML = `<h2 style="margin-bottom:10px;">${esc(bookTitle)}</h2><table style="width:100%; border-collapse:collapse; font-size:12px;"><thead><tr style="background:#09090b; color:#fff;"><th style="padding:6px;">नाम</th><th style="padding:6px;">गाँव</th><th style="padding:6px;">राशि</th><th style="padding:6px;">उपहार</th></tr></thead><tbody>${entries.map((e) => `<tr><td style="padding:6px; border:1px solid #ddd;">${esc(e.name)}</td><td style="padding:6px; border:1px solid #ddd;">${esc(e.village)}</td><td style="padding:6px; border:1px solid #ddd;">${formatINR(e.amount)}</td><td style="padding:6px; border:1px solid #ddd;">${esc(e.gift || "-")}</td></tr>`).join("")}</tbody></table>`;
+      const canvas = await html2canvas(sheet, { scale: 2, backgroundColor: "#fff" });
+      const pdf = new window.jspdf.jsPDF("p", "mm", "a4");
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 210, (canvas.height * 210) / canvas.width);
+      pdf.save(`Nyota-${currentBookId}.pdf`);
       sheet.innerHTML = "";
-      return pdf.output("blob");
-    }
-
-    document.getElementById("directPdfBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("directPdfBtn");
-      const titleEl = document.getElementById("pdfBtnTitle");
-      btn.disabled = true;
-      titleEl.textContent = "PDF बन रही है...";
-      try {
-        const blob = await buildPdfBlob();
-        if (blob) {
-          const filename = `Nyota-Report-${currentBookId}-${new Date().toISOString().slice(0, 10)}.pdf`;
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = filename;
-          a.click();
-          showToast("PDF रिपोर्ट सीधे फ़ोन में सेव हो गई!");
-        }
-      } catch {
-        showToast("PDF बनाने में समस्या आई, दोबारा प्रयास करें।");
-      } finally {
-        btn.disabled = false;
-        titleEl.textContent = "डायरेक्ट PDF सेव";
-      }
     });
 
-    // ================= 3. WHATSAPP DIRECT REPORT FILE SHARE =================
-    document.getElementById("waFileShareBtn").addEventListener("click", async () => {
-      if (!entries.length) {
-        showToast("शेयर करने के लिए कोई एंट्री नहीं है।");
-        return;
-      }
-      showToast("रिपोर्ट फ़ाइल तैयार हो रही है...");
-      try {
-        const blob = await buildPdfBlob();
-        if (!blob) return;
-        const filename = `Nyota-Report-${currentBookId}-${new Date().toISOString().slice(0, 10)}.pdf`;
-        const file = new File([blob], filename, { type: "application/pdf" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: bookTitle + " रिपोर्ट",
-            text: "न्योता / शगुन रजिस्टर की पूरी PDF रिपोर्ट"
-          });
-          showToast("रिपोर्ट फ़ाइल शेयर हो गई!");
-        } else {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = filename;
-          a.click();
-          showToast("PDF डाउनलोड हो गई — अब WhatsApp पर अटैच कर भेज दें।");
-        }
-      } catch (err) {
-        if (err && err.name !== "AbortError") {
-          showToast("शेयर करने में समस्या आई, कृपया PDF डाउनलोड करके भेजें।");
-        }
-      }
+    on("waFileShareBtn", "click", () => {
+      const total = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      window.open("https://wa.me/?text=" + encodeURIComponent(`*${bookTitle}*\nकुल अतिथि: ${entries.length}\nकुल राशि: ${formatINR(total)}`), "_blank");
     });
 
-    // ================= 4. MASTER EXCEL (.XLSX) — 4 SHEETS =================
     function exportMasterExcel() {
-      const totalAll =
-        entries.length +
-        deletedEntries.length +
-        archivedRegisters.reduce((sum, r) => sum + (r.entries ? r.entries.length : 0), 0);
-
-      if (totalAll === 0) {
-        showToast("एक्सपोर्ट करने के लिए अभी कोई डेटा नहीं है।");
-        return;
-      }
-
-      const dateTag = new Date().toISOString().slice(0, 10);
-
-      if (typeof XLSX === "undefined") {
-        showToast("Master Excel डाउनलोड के लिए इंटरनेट चालू होना चाहिए।");
-        return;
-      }
-
+      if (typeof XLSX === "undefined") return showToast("इंटरनेट चालू रखें।");
       const wb = XLSX.utils.book_new();
-      const activeCash = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      const summaryRows = [
-        {
-          "रजिस्टर का नाम": `${bookTitle} (सक्रिय)`,
-          "स्थिति": "मुख्य पेज",
-          "कुल लोग": entries.length,
-          "कुल नकद राशि (₹)": activeCash,
-          "उपहार": entries.filter((e) => e.gift).length
-        }
-      ];
-
-      archivedRegisters.forEach((reg) => {
-        summaryRows.push({
-          "रजिस्टर का नाम": reg.name,
-          "स्थिति": `आर्काइव (${reg.archivedAt})`,
-          "कुल लोग": reg.count,
-          "कुल नकद राशि (₹)": reg.totalCash,
-          "उपहार": (reg.entries || []).filter((e) => e.gift).length
-        });
-      });
-
-      summaryRows.push({
-        "रजिस्टर का नाम": "हटाई गई एंट्रीज़ (Deleted Archive)",
-        "स्थिति": "आर्काइव",
-        "कुल लोग": deletedEntries.length,
-        "कुल नकद राशि (₹)": deletedEntries.reduce((s, e) => s + (Number(e.amount) || 0), 0),
-        "उपहार": deletedEntries.filter((e) => e.gift).length
-      });
-
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), "Summary");
-
-      const activeRows = entries.length
-        ? entries.map((e, i) => ({
-            "क्र.": i + 1,
-            "नाम": e.name,
-            "गाँव/शहर": e.village,
-            "रिश्ता/नोट": e.relation || "",
-            "नकद राशि (₹)": Number(e.amount) || 0,
-            "उपहार": e.gift || "",
-            "समय": e.time || ""
-          }))
-        : [{ "सूचना": "सक्रिय रजिस्टर में कोई एंट्री नहीं है" }];
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(activeRows), "Active Register");
-
-      const archRows = [];
-      archivedRegisters.forEach((reg) => {
-        (reg.entries || []).forEach((e, i) => {
-          archRows.push({
-            "रजिस्टर का नाम": reg.name,
-            "क्र.": i + 1,
-            "नाम": e.name,
-            "गाँव/शहर": e.village,
-            "रिश्ता/नोट": e.relation || "",
-            "नकद राशि (₹)": Number(e.amount) || 0,
-            "उपहार": e.gift || "",
-            "समय": e.time || ""
-          });
-        });
-      });
-      XLSX.utils.book_append_sheet(
-        wb,
-        XLSX.utils.json_to_sheet(archRows.length ? archRows : [{ "सूचना": "कोई आर्काइव्ड रजिस्टर नहीं है" }]),
-        "Archived Registers"
-      );
-
-      const delRows = deletedEntries.length
-        ? deletedEntries.map((e, i) => ({
-            "क्र.": i + 1,
-            "नाम": e.name,
-            "गाँव/शहर": e.village,
-            "रिश्ता/नोट": e.relation || "",
-            "नकद राशि (₹)": Number(e.amount) || 0,
-            "उपहार": e.gift || "",
-            "हटाने का समय": e.deletedAt || ""
-          }))
-        : [{ "सूचना": "कोई हटाई गई एंट्री नहीं है" }];
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(delRows), "Deleted Entries");
-
-      XLSX.writeFile(wb, `Master-Nyota-${currentBookId}-${dateTag}.xlsx`);
-      showToast("मास्टर Excel (.xlsx) डाउनलोड हो गया!");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(entries.length ? entries : [{ सूचना: "खाली" }]), "Active");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(deletedEntries.length ? deletedEntries : [{ सूचना: "खाली" }]), "Deleted");
+      XLSX.writeFile(wb, `Master-Nyota-${currentBookId}.xlsx`);
     }
+    on("masterExcelBtn", "click", exportMasterExcel);
+    on("archiveMasterExcelBtn", "click", exportMasterExcel);
 
-    document.getElementById("masterExcelBtn").addEventListener("click", exportMasterExcel);
-    document.getElementById("archiveMasterExcelBtn").addEventListener("click", exportMasterExcel);
-
-    // Boot App
     bootFromUrl();
   </script>
-  <footer class="creator-credit">Created by <strong>Shubham</strong></footer>
 </body>
 </html>
